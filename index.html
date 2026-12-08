@@ -1,0 +1,3355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PUMACAHUA 1616 • Marrón Bajo + Azulino • Piscina en Azotea • 3D, 4D, 360° y VR</title>
+  <style>
+    /* =====================================================================
+       1. VARIABLES DE DISEÑO Y PALETA OFICIAL (MARRÓN BAJO + AZULINO)
+       ===================================================================== */
+    :root {
+      --bg-general: #EDE0D4;
+      --card-crema: #FFF8F0;
+      --marron-oscuro: #3E2723;
+      --marron-titulo: #5D4037;
+      --marron-sub: #6D4C41;
+      --marron-medio: #8D6E63;
+      --marron-borde: #D7C4B0;
+      --azulino-principal: #00838F;
+      --azulino-vibrante: #00B8A9;
+      --azulino-suave: #E0F2F1;
+      --azulino-texto: #00695C;
+      --sol-calido: #FFE082;
+      --sombra-suave: 0 10px 28px rgba(62, 39, 35, 0.12);
+      --sombra-fuerte: 0 16px 40px rgba(0, 131, 143, 0.22);
+      --radio-xl: 22px;
+      --radio-lg: 16px;
+      --radio-md: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-general);
+      color: var(--marron-oscuro);
+      padding-bottom: 96px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       2. BARRA SUPERIOR Y HERO ARQUITECTÓNICO
+       ===================================================================== */
+    .topbar {
+      background: linear-gradient(90deg, var(--azulino-principal), var(--azulino-vibrante));
+      color: #FFFFFF;
+      text-align: center;
+      padding: 12px 16px;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, var(--marron-borde) 0%, var(--bg-general) 100%);
+      padding: 24px 0 16px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .hero-card {
+      background: var(--card-crema);
+      padding: 26px;
+      border-radius: var(--radio-xl);
+      border: 3px solid var(--azulino-vibrante);
+      box-shadow: var(--sombra-suave);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge-sol {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--azulino-vibrante);
+      color: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 4px 10px rgba(0, 184, 169, 0.3);
+    }
+
+    .badge-pool {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--azulino-principal);
+      color: #FFE082;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 5.5vw, 56px);
+      line-height: 0.96;
+      color: var(--marron-titulo);
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span { color: var(--azulino-principal); display: inline-block; }
+    .hero-location { color: var(--marron-sub); margin-top: 12px; font-size: 15px; font-weight: 600; }
+    .hero-sub { font-size: 13px; color: var(--marron-medio); margin-top: 6px; }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .metric-pill {
+      background: var(--bg-general);
+      border: 1px solid var(--marron-borde);
+      padding: 10px 8px;
+      border-radius: var(--radio-md);
+      text-align: center;
+    }
+
+    .metric-pill strong { display: block; color: var(--azulino-principal); font-size: 15px; font-weight: 900; }
+    .metric-pill span { font-size: 11px; color: var(--marron-sub); font-weight: 700; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--azulino-vibrante), var(--azulino-principal));
+      color: #FFFFFF;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 999px;
+      font-weight: 900;
+      width: 100%;
+      cursor: pointer;
+      font-size: 15px;
+      box-shadow: 0 6px 18px rgba(0, 131, 143, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 131, 143, 0.42); }
+
+    .btn-secondary {
+      background: var(--marron-medio);
+      color: #FFFFFF;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 999px;
+      font-weight: 800;
+      width: 100%;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 14px;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-secondary:hover { background: var(--marron-titulo); transform: translateY(-1px); }
+
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radio-xl);
+      overflow: hidden;
+      border: 3px solid var(--card-crema);
+      box-shadow: var(--sombra-suave);
+      min-height: 320px;
+      background: var(--marron-titulo);
+      cursor: pointer;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-visual:hover img { transform: scale(1.04); }
+
+    .hero-visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(62, 39, 35, 0.06) 42%, rgba(62, 39, 35, 0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      color: #FFFFFF;
+    }
+
+    .hero-tag-top {
+      align-self: flex-end;
+      background: rgba(0, 131, 143, 0.95);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .hero-tag-bottom h3 { font-size: 19px; font-weight: 900; margin-bottom: 4px; }
+    .hero-tag-bottom p { font-size: 13px; color: var(--azulino-suave); }
+
+    /* =====================================================================
+       3. SECCIONES GENERALES Y TARJETAS
+       ===================================================================== */
+    section.main-section { padding: 26px 0; }
+    .section-header { margin-bottom: 16px; }
+    .section-header h2 {
+      color: var(--marron-titulo);
+      font-size: clamp(21px, 3.4vw, 28px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-header p { color: var(--marron-sub); font-size: 14px; margin-top: 4px; }
+
+    .card {
+      background: var(--card-crema);
+      padding: 20px;
+      border-radius: var(--radio-lg);
+      margin: 12px 0;
+      border: 2px solid var(--marron-borde);
+      border-left: 8px solid var(--azulino-vibrante);
+      box-shadow: 0 4px 14px rgba(62, 39, 35, 0.06);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--azulino-suave);
+      color: var(--azulino-texto);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin: 3px 4px 3px 0;
+    }
+
+    /* =====================================================================
+       4. EXPLORADOR MULTIMODO (360° + 3D + 4D + VR)
+       ===================================================================== */
+    .explorer-shell {
+      background: var(--card-crema);
+      border-radius: var(--radio-xl);
+      border: 2px solid var(--marron-borde);
+      padding: 18px;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      background: var(--bg-general);
+      color: var(--marron-titulo);
+      border: 2px solid var(--marron-borde);
+      padding: 12px 10px;
+      border-radius: var(--radio-md);
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+    }
+
+    .mode-btn span.mode-sub { font-size: 10px; font-weight: 700; opacity: 0.85; }
+    .mode-btn.active {
+      background: var(--azulino-principal);
+      color: #FFFFFF;
+      border-color: var(--azulino-principal);
+      box-shadow: 0 6px 16px rgba(0, 131, 143, 0.28);
+    }
+
+    .mode-btn.vr-highlight:not(.active) {
+      border-color: var(--azulino-vibrante);
+      background: var(--azulino-suave);
+      color: var(--azulino-texto);
+    }
+
+    .env-groups { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .env-group-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .env-group-label {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--marron-medio);
+      min-width: 96px;
+      letter-spacing: 0.4px;
+    }
+
+    .env-btn {
+      background: #FFFFFF;
+      color: var(--marron-titulo);
+      border: 2px solid var(--marron-borde);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .env-btn:hover { border-color: var(--azulino-vibrante); }
+    .env-btn.active {
+      background: var(--azulino-vibrante);
+      color: #FFFFFF;
+      border-color: var(--azulino-vibrante);
+      box-shadow: 0 3px 10px rgba(0, 184, 169, 0.3);
+    }
+
+    .env-btn.pool-star:not(.active) {
+      border-color: var(--azulino-principal);
+      background: var(--azulino-suave);
+      color: var(--azulino-texto);
+    }
+
+    .viewport-wrapper {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      border-radius: var(--radio-lg);
+      overflow: hidden;
+      border: 3px solid var(--marron-borde);
+      background: #2C1E1A;
+      user-select: none;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .viewport-wrapper:active { cursor: grabbing; }
+
+    .viewport-wrapper canvas,
+    .viewport-wrapper img.hd-render-view {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .viewport-wrapper img.hd-render-view { object-fit: cover; }
+
+    .viewport-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 15;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      background: rgba(62, 39, 35, 0.88);
+      backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-controls { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
+
+    .hud-btn {
+      background: rgba(255, 248, 240, 0.95);
+      color: var(--marron-oscuro);
+      border: 1px solid var(--marron-borde);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      transition: all 0.15s ease;
+    }
+
+    .hud-btn:hover,
+    .hud-btn.active {
+      background: var(--azulino-principal);
+      color: #FFFFFF;
+      border-color: var(--azulino-principal);
+    }
+
+    /* Minimapa Radar 360° */
+    .minimap-radar {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      width: 148px;
+      height: 148px;
+      background: rgba(255, 248, 240, 0.95);
+      backdrop-filter: blur(6px);
+      border: 2px solid var(--azulino-principal);
+      border-radius: 16px;
+      z-index: 16;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .minimap-title {
+      font-size: 9px;
+      font-weight: 900;
+      color: var(--marron-titulo);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 3px;
+    }
+
+    .minimap-svg { width: 100%; height: 100%; display: block; }
+    .radar-dot { cursor: pointer; transition: transform 0.15s ease; }
+    .radar-dot:hover { stroke: #FFE082; stroke-width: 2.5; }
+
+    /* Hotspots flotantes sobre el visor 360° */
+    .hotspot-layer { position: absolute; inset: 0; pointer-events: none; z-index: 12; }
+
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: var(--azulino-principal);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      animation: pulseHotspot 2.2s infinite;
+      white-space: nowrap;
+    }
+
+    .hotspot-pin:hover { background: var(--azulino-vibrante); transform: translate(-50%, -50%) scale(1.08); }
+
+    @keyframes pulseHotspot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 184, 169, 0.7); }
+      50% { box-shadow: 0 0 0 9px rgba(0, 184, 169, 0); }
+    }
+
+    .floating-info-card {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      max-width: 440px;
+      background: rgba(255, 248, 240, 0.97);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--azulino-vibrante);
+      border-radius: var(--radio-md);
+      padding: 14px 16px;
+      z-index: 18;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      display: none;
+    }
+
+    .floating-info-card.visible { display: block; animation: slideUp 0.22s ease; }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .floating-info-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .floating-info-header h4 { color: var(--azulino-principal); font-size: 14px; font-weight: 900; }
+
+    .close-mini {
+      background: var(--bg-general);
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--marron-oscuro);
+    }
+
+    /* Panel de Controles 4D */
+    .panel-4d {
+      display: none;
+      background: var(--bg-general);
+      border: 2px solid var(--marron-borde);
+      border-radius: var(--radio-md);
+      padding: 16px;
+      margin-top: 14px;
+      gap: 16px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .panel-4d.active { display: grid; }
+
+    .control-4d-box {
+      background: var(--card-crema);
+      padding: 14px;
+      border-radius: var(--radio-md);
+      border: 1px solid var(--marron-borde);
+    }
+
+    .control-4d-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--marron-titulo);
+      margin-bottom: 8px;
+    }
+
+    .control-4d-box label span { color: var(--azulino-principal); }
+    input[type="range"] { width: 100%; accent-color: var(--azulino-principal); cursor: pointer; height: 8px; }
+    .slider-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--marron-medio); font-weight: 700; margin-top: 6px; }
+
+    /* =====================================================================
+       5. GOOGLE MAPS & GOOGLE EARTH 3D
+       ===================================================================== */
+    .maps-shell {
+      background: var(--card-crema);
+      border-radius: var(--radio-xl);
+      border: 2px solid var(--marron-borde);
+      padding: 18px;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .maps-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .maps-frame-box {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      border-radius: var(--radio-lg);
+      overflow: hidden;
+      border: 3px solid var(--marron-borde);
+      background: var(--bg-general);
+    }
+
+    .maps-frame-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .earth-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-earth {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 14px;
+      border-radius: var(--radio-md);
+      font-weight: 900;
+      font-size: 13px;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      border: 2px solid transparent;
+    }
+
+    .btn-earth:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16); }
+    .btn-earth.primary { background: linear-gradient(135deg, var(--azulino-principal), #005662); color: #FFFFFF; }
+    .btn-earth.street { background: var(--azulino-suave); color: var(--azulino-texto); border-color: var(--azulino-vibrante); }
+    .btn-earth.route { background: var(--marron-titulo); color: #FFFFFF; }
+
+    .connectivity-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .conn-card {
+      background: var(--bg-general);
+      border: 1px solid var(--marron-borde);
+      border-radius: var(--radio-md);
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .conn-card:hover { border-color: var(--azulino-vibrante); background: #FFFFFF; transform: translateY(-2px); }
+    .conn-card strong { display: block; color: var(--azulino-principal); font-size: 14px; font-weight: 900; margin: 4px 0 2px; }
+    .conn-card span { display: block; font-size: 11px; color: var(--marron-oscuro); font-weight: 800; line-height: 1.25; }
+
+    /* =====================================================================
+       6. MODO REALIDAD VIRTUAL (VR ESTEREOSCÓPICO FULLSCREEN)
+       ===================================================================== */
+    .vr-overlay {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+    }
+
+    .vr-overlay.active { display: flex; }
+
+    .vr-topbar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 10002;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 8px;
+    }
+
+    .vr-badge {
+      background: rgba(0, 131, 143, 0.92);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      pointer-events: auto;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-exit-vr {
+      background: #D32F2F;
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .vr-split-container { position: relative; width: 100%; height: 100%; touch-action: none; }
+    .vr-split-container canvas { width: 100%; height: 100%; display: block; }
+
+    .vr-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: #000000;
+      transform: translateX(-50%);
+      z-index: 10001;
+      pointer-events: none;
+    }
+
+    .vr-gaze {
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #00B8A9;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10001;
+      pointer-events: none;
+    }
+
+    .vr-gaze.left { left: 25%; }
+    .vr-gaze.right { left: 75%; }
+
+    .vr-eye-label {
+      position: absolute;
+      top: 56px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #E0F2F1;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      z-index: 10001;
+      pointer-events: none;
+    }
+    .vr-eye-label.left { left: 25%; transform: translateX(-50%); }
+    .vr-eye-label.right { left: 75%; transform: translateX(-50%); }
+
+    .vr-bottom-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 12px;
+      right: 12px;
+      z-index: 10002;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vr-room-chip {
+      background: rgba(62, 39, 35, 0.9);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .vr-room-chip.active { background: var(--azulino-vibrante); border-color: #FFFFFF; }
+
+    /* =====================================================================
+       7. GALERÍA VISUAL COMPLETA (10 RENDERS ARQUITECTÓNICOS)
+       ===================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-card {
+      background: var(--card-crema);
+      border-radius: var(--radio-lg);
+      overflow: hidden;
+      border: 2px solid var(--marron-borde);
+      box-shadow: 0 6px 18px rgba(62, 39, 35, 0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .gallery-card:hover { transform: translateY(-4px); border-color: var(--azulino-vibrante); }
+
+    .gallery-img-box {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: var(--marron-borde);
+    }
+
+    .gallery-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .gallery-card:hover .gallery-img-box img { transform: scale(1.06); }
+
+    .gallery-category {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 131, 143, 0.94);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .gallery-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .gallery-body h3 { color: var(--marron-titulo); font-size: 16px; font-weight: 900; }
+    .gallery-body p { color: var(--marron-sub); font-size: 12px; margin: 6px 0 10px; }
+
+    .btn-gallery-360 {
+      background: var(--azulino-suave);
+      color: var(--azulino-texto);
+      border: 1px solid var(--azulino-vibrante);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      width: 100%;
+      margin-top: auto;
+      transition: all 0.18s ease;
+    }
+
+    .btn-gallery-360:hover { background: var(--azulino-principal); color: #FFFFFF; }
+
+    /* =====================================================================
+       8. PLANOS, AVANCE DE OBRA Y CALCULADORA
+       ===================================================================== */
+    .planos-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .svg-blueprint-box {
+      background: #FFFFFF;
+      border: 2px solid var(--marron-borde);
+      border-radius: var(--radio-md);
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .room-zone { cursor: pointer; transition: opacity 0.2s ease; }
+    .room-zone:hover { opacity: 0.82; }
+
+    .units-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    .unit-box {
+      background: var(--card-crema);
+      padding: 18px 14px;
+      border-radius: var(--radio-lg);
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid var(--marron-borde);
+      font-weight: 800;
+      color: var(--marron-titulo);
+      transition: all 0.2s ease;
+    }
+
+    .unit-box:hover:not(.sold) { border-color: var(--azulino-vibrante); transform: translateY(-2px); }
+    .unit-box.active {
+      background: var(--azulino-principal);
+      color: #FFFFFF;
+      border-color: var(--azulino-principal);
+      box-shadow: var(--sombra-fuerte);
+    }
+
+    .unit-box.sold { opacity: 0.55; cursor: not-allowed; background: var(--bg-general); }
+
+    .bar {
+      background: #E8DDD7;
+      height: 22px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 14px;
+      border: 1px solid var(--marron-borde);
+    }
+
+    .fill {
+      background: linear-gradient(90deg, var(--marron-medio), var(--azulino-vibrante));
+      height: 100%;
+      font-size: 12px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+      font-weight: 900;
+      transition: width 0.5s ease;
+    }
+
+    .two-col-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+
+    .calc-box {
+      background: linear-gradient(145deg, var(--azulino-principal), #006064);
+      color: #FFFFFF;
+      padding: 24px;
+      border-radius: var(--radio-xl);
+      box-shadow: var(--sombra-fuerte);
+    }
+
+    .calc-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-top: 10px;
+      color: var(--azulino-suave);
+    }
+
+    .calc-box input, .calc-box select {
+      width: 100%;
+      padding: 13px 14px;
+      margin: 6px 0 4px;
+      border-radius: var(--radio-md);
+      border: 2px solid transparent;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--marron-oscuro);
+      background: var(--card-crema);
+    }
+
+    .calc-box input:focus, .calc-box select:focus { outline: none; border-color: var(--sol-calido); }
+
+    .cuota-result {
+      background: rgba(0, 0, 0, 0.22);
+      padding: 14px;
+      border-radius: var(--radio-md);
+      margin: 14px 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .cuota-result h3 { color: var(--sol-calido); font-size: 26px; font-weight: 900; }
+
+    .reserva-form {
+      display: none;
+      margin-top: 12px;
+      background: rgba(255, 248, 240, 0.14);
+      padding: 14px;
+      border-radius: var(--radio-md);
+    }
+
+    .reserva-form.visible { display: block; }
+
+    /* Lightbox y Toast */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 20, 18, 0.92);
+      z-index: 9500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-modal.active { display: flex; }
+
+    .lightbox-content {
+      max-width: 980px;
+      width: 100%;
+      background: var(--card-crema);
+      border-radius: var(--radio-xl);
+      overflow: hidden;
+      border: 3px solid var(--azulino-vibrante);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-content img { width: 100%; max-height: 70vh; object-fit: cover; display: block; }
+
+    .lightbox-footer {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toast-msg {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--marron-oscuro);
+      color: #FFFFFF;
+      border: 2px solid var(--azulino-vibrante);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      z-index: 9800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Botón Flotante WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      max-width: 560px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, var(--azulino-vibrante), var(--azulino-principal));
+      color: #FFFFFF;
+      text-align: center;
+      padding: 15px 20px;
+      border-radius: 999px;
+      font-weight: 900;
+      text-decoration: none;
+      z-index: 85;
+      font-size: 15px;
+      box-shadow: 0 8px 24px rgba(0, 131, 143, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .planos-layout,
+      .two-col-bottom,
+      .panel-4d,
+      .earth-actions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .connectivity-grid { grid-template-columns: repeat(2, 1fr); }
+      .mode-tabs { grid-template-columns: repeat(2, 1fr); }
+      .viewport-wrapper { height: 360px; }
+      .minimap-radar { width: 122px; height: 122px; bottom: 10px; right: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="topbar">
+    PUMACAHUA 1616 • JESÚS MARÍA • MARRÓN BAJO + AZULINO • 🏊 PISCINA EN AZOTEA • ☀️ DÍA DE SOL
+  </div>
+
+  <!-- NOTIFICACIÓN FLOTANTE (SIN ALERT) -->
+  <div id="toast" class="toast-msg"></div>
+
+  <!-- HERO ARQUITECTÓNICO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div>
+            <div class="badge-row">
+              <span class="badge-sol">☀️ CON LUZ NATURAL</span>
+              <span class="badge-pool" onclick="activarAmbienteYModo('piscina', '360')">🏊 PISCINA EN AZOTEA</span>
+            </div>
+            <h1>PUMACAHUA <span>1616</span></h1>
+            <p class="hero-location">📍 Jr. Pumacahua 1616 • A 1 cdra. de Av. Salaverry<br>Jesús María - Lima</p>
+            <p class="hero-sub">Arquitectura luminosa en tonos Marrón Bajo + Azulino con Piscina Panorámica en la Azotea, Zona BBQ y orientación solar privilegiada.</p>
+
+            <div class="hero-metrics">
+              <div class="metric-pill">
+                <strong>68 – 85 m²</strong>
+                <span>2 y 3 Dormitorios</span>
+              </div>
+              <div class="metric-pill">
+                <strong>🏊 Sky Pool</strong>
+                <span>Piscina en Azotea</span>
+              </div>
+              <div class="metric-pill">
+                <strong>S/ 1,000</strong>
+                <span>Separa hoy</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button class="btn-primary" onclick="activarAmbienteYModo('piscina', '360')">
+              🏊 VER PISCINA EN AZOTEA (360° • 3D • 4D • VR)
+            </button>
+            <button class="btn-secondary" onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'})">
+              🏠 VER PLANOS, RENDERS Y PRECIOS
+            </button>
+          </div>
+        </div>
+
+        <!-- Fachada / Piscina Azotea Generada Instantáneamente -->
+        <div class="hero-visual" onclick="activarAmbienteYModo('piscina', '360')">
+          <img id="hero-fachada-img" alt="Piscina en Azotea y Fachada Pumacahua 1616 - Jesús María">
+          <div class="hero-visual-overlay">
+            <span class="hero-tag-top">🏊 PISCINA EN AZOTEA • TOCAR PARA TOUR 360°</span>
+            <div class="hero-tag-bottom">
+              <h3>Sky Pool Azulino + Deck Marrón Bajo</h3>
+              <p>Piscina panorámica soleada en el último nivel con vista abierta a los parques de Jesús María.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       SECCIÓN 1: EXPLORADOR INTERACTIVO MULTIMODO (360° + 3D + 4D + VR)
+       ======================================================================= -->
+  <section id="explorador" class="main-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>🔄 RECORRIDO INTERACTIVO 360° • 3D • 4D • REALIDAD VIRTUAL</h2>
+        <p>Explora los 10 ambientes internos y externos del proyecto, incluyendo la Piscina Panorámica en la Azotea.</p>
+      </div>
+
+      <div class="explorer-shell">
+        <!-- 4 Pestañas Principales -->
+        <div class="mode-tabs">
+          <button class="mode-btn active" id="tab-360" onclick="cambiarModo('360')">
+            <span>🔄 VISTA 360° GRADOS</span>
+            <span class="mode-sub">Panorámica + Hotspots</span>
+          </button>
+          <button class="mode-btn" id="tab-3d" onclick="cambiarModo('3d')">
+            <span>🧊 MAQUETA 3D</span>
+            <span class="mode-sub">Depto + Torre con Piscina</span>
+          </button>
+          <button class="mode-btn" id="tab-4d" onclick="cambiarModo('4d')">
+            <span>⏳ SIMULACIÓN 4D</span>
+            <span class="mode-sub">Sol en Vivo + Avance Obra</span>
+          </button>
+          <button class="mode-btn vr-highlight" id="tab-vr" onclick="activarModoVR()">
+            <span>🥽 REALIDAD VIRTUAL</span>
+            <span class="mode-sub">Visor Estereoscópico VR</span>
+          </button>
+        </div>
+
+        <!-- Selector de 10 Ambientes (5 Interiores + 5 Exteriores/Áreas Comunes) -->
+        <div class="env-groups">
+          <div class="env-group-row">
+            <span class="env-group-label">🏠 Interiores:</span>
+            <button class="env-btn active" id="env-sala" onclick="seleccionarAmbiente('sala')">🛋️ Sala 18.5 m²</button>
+            <button class="env-btn" id="env-cocina" onclick="seleccionarAmbiente('cocina')">🍳 Cocina 7.2 m²</button>
+            <button class="env-btn" id="env-dorm" onclick="seleccionarAmbiente('dorm')">🛏️ Dormitorio 12.5 m²</button>
+            <button class="env-btn" id="env-balcon" onclick="seleccionarAmbiente('balcon')">🌇 Balcón Arbolado</button>
+            <button class="env-btn" id="env-bano" onclick="seleccionarAmbiente('bano')">🚿 Baño Principal</button>
+          </div>
+          <div class="env-group-row">
+            <span class="env-group-label">🏊 Exteriores:</span>
+            <button class="env-btn pool-star" id="env-piscina" onclick="seleccionarAmbiente('piscina')">🏊 Piscina en Azotea</button>
+            <button class="env-btn" id="env-rooftop" onclick="seleccionarAmbiente('rooftop')">🍖 Terraza BBQ Azotea</button>
+            <button class="env-btn" id="env-fachada" onclick="seleccionarAmbiente('fachada')">🏢 Fachada Pumacahua</button>
+            <button class="env-btn" id="env-aerea" onclick="seleccionarAmbiente('aerea')">🚁 Vista Aérea Drone</button>
+            <button class="env-btn" id="env-lobby" onclick="seleccionarAmbiente('lobby')">🛎️ Lobby Principal</button>
+          </div>
+        </div>
+
+        <!-- Visor Interactivo Principal -->
+        <div class="viewport-wrapper" id="viewport-wrapper">
+          <canvas id="main-canvas"></canvas>
+          <img id="hd-render-img" class="hd-render-view" alt="Render Arquitectónico HD" style="display:none;">
+
+          <!-- Capa de Hotspots 360° -->
+          <div class="hotspot-layer" id="hotspot-layer"></div>
+
+          <!-- Minimapa Radar 360° -->
+          <div class="minimap-radar" id="minimap-radar">
+            <div class="minimap-title">🧭 Radar Planta 360°</div>
+            <svg class="minimap-svg" viewBox="0 0 120 110">
+              <rect x="6" y="6" width="108" height="98" rx="8" fill="#EDE0D4" stroke="#8D6E63" stroke-width="2"/>
+              <rect x="10" y="10" width="48" height="16" fill="#E0F2F1" stroke="#00838F" stroke-width="1"/>
+              <rect x="10" y="26" width="48" height="42" fill="#FFF8F0" stroke="#8D6E63" stroke-width="1"/>
+              <rect x="10" y="68" width="48" height="32" fill="#B2DFDB" stroke="#00838F" stroke-width="1"/>
+              <rect x="58" y="10" width="52" height="48" fill="#D7C4B0" stroke="#8D6E63" stroke-width="1"/>
+              <rect x="58" y="58" width="52" height="42" fill="#00B8A9" fill-opacity="0.25" stroke="#00838F" stroke-width="1"/>
+
+              <!-- Cono de Visión 360° Dinámico -->
+              <g id="radar-cone-group" transform="translate(34, 47) rotate(0)">
+                <path d="M 0 0 L -16 -26 A 30 30 0 0 1 16 -26 Z" fill="rgba(0, 184, 169, 0.36)" stroke="#00838F" stroke-width="1"/>
+                <circle cx="0" cy="0" r="4.5" fill="#00838F" stroke="#FFFFFF" stroke-width="1.5"/>
+              </g>
+
+              <!-- Puntos clicables -->
+              <circle class="radar-dot" cx="34" cy="18" r="4" fill="#00695C" onclick="seleccionarAmbiente('balcon')"><title>Balcón</title></circle>
+              <circle class="radar-dot" cx="34" cy="47" r="4.5" fill="#5D4037" onclick="seleccionarAmbiente('sala')"><title>Sala Comedor</title></circle>
+              <circle class="radar-dot" cx="34" cy="84" r="4" fill="#00838F" onclick="seleccionarAmbiente('cocina')"><title>Cocina</title></circle>
+              <circle class="radar-dot" cx="84" cy="34" r="4" fill="#5D4037" onclick="seleccionarAmbiente('dorm')"><title>Dormitorio</title></circle>
+              <circle class="radar-dot" cx="84" cy="79" r="4" fill="#00838F" onclick="seleccionarAmbiente('piscina')"><title>Piscina Azotea</title></circle>
+            </svg>
+          </div>
+
+          <!-- HUD Superior -->
+          <div class="viewport-hud-top">
+            <div class="hud-pill" id="hud-room-label">
+              🛋️ SALA COMEDOR • 18.5 m² • 🧭 0°
+            </div>
+
+            <div class="hud-controls">
+              <button class="hud-btn active" id="btn-light-sol" onclick="cambiarIluminacion('sol')">☀️ Día de Sol</button>
+              <button class="hud-btn" id="btn-light-tarde" onclick="cambiarIluminacion('tarde')">🌅 Atardecer</button>
+              <button class="hud-btn" id="btn-light-noche" onclick="cambiarIluminacion('noche')">🌙 Noche</button>
+              <button class="hud-btn active" id="btn-view-360" onclick="alternarVistaHD(false)">🔄 Panorámica 360°</button>
+              <button class="hud-btn" id="btn-view-hd" onclick="alternarVistaHD(true)">🖼️ Render HD</button>
+              <button class="hud-btn" id="btn-model-3d" style="display:none;" onclick="alternarModelo3D()">🏊 Ver Torre + Piscina 3D</button>
+              <button class="hud-btn active" id="btn-autorotate" onclick="toggleAutoRotate()">⟳ Auto-Giro</button>
+              <button class="hud-btn" onclick="ajustarZoom(0.15)">＋</button>
+              <button class="hud-btn" onclick="ajustarZoom(-0.15)">－</button>
+              <button class="hud-btn" id="btn-cam-3d" style="display:none;" onclick="alternarCamara3D()">👁️ Vista Peatón</button>
+              <label class="hud-btn" style="cursor:pointer; background:#FFE082; border-color:#8D6E63;">
+                📸 Subir Renders D5
+                <input type="file" multiple accept="image/*" style="display:none;" onchange="cargarRenderPropio(event)">
+              </label>
+            </div>
+          </div>
+
+          <!-- Tarjeta Flotante de Información -->
+          <div class="floating-info-card" id="floating-info-card">
+            <div class="floating-info-header">
+              <h4 id="fic-title">Acabado Marrón Bajo</h4>
+              <button class="close-mini" onclick="cerrarTarjetaFlotante()">✕</button>
+            </div>
+            <p id="fic-desc" style="font-size:12px; color:#4E342E; margin-bottom:8px;">Descripción del material.</p>
+            <button id="fic-action-btn" class="btn-gallery-360" style="width:auto; padding:6px 14px;" onclick="accionTarjetaFlotante()">Ir al ambiente →</button>
+          </div>
+        </div>
+
+        <!-- Panel de Controles 4D -->
+        <div class="panel-4d" id="panel-4d">
+          <div class="control-4d-box">
+            <label>
+              ☀️ Trayectoria Solar (Jesús María)
+              <span id="solar-time-label">10:30 AM • 920 Lux</span>
+            </label>
+            <input type="range" id="solar-slider" min="6.5" max="18.5" step="0.25" value="10.5" oninput="actualizarSimulacion4D()">
+            <div class="slider-ticks">
+              <span>06:30 AM (Sol Este)</span>
+              <span>12:30 PM (Cenit)</span>
+              <span>06:30 PM (Atardecer)</span>
+            </div>
+          </div>
+
+          <div class="control-4d-box">
+            <label>
+              🏗️ Avance Constructivo 4D (Ene 2026 – Jul 2027)
+              <span id="obra-4d-label">62% • Estado Actual</span>
+            </label>
+            <input type="range" id="obra-slider" min="0" max="100" step="1" value="62" oninput="actualizarSimulacion4D()">
+            <div class="slider-ticks">
+              <span>0% Cimentación</span>
+              <span>28% Casco</span>
+              <span>62% Actual</span>
+              <span>100% Piscina Lista</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ficha Descriptiva del Ambiente Activo -->
+        <div class="card" style="margin-top:14px; margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 id="desc-title" style="color:var(--marron-titulo); font-size:18px;">🛋️ SALA COMEDOR - 18.5 m²</h3>
+            <button class="hud-btn" style="background:var(--azulino-vibrante); color:#fff; border:none;" onclick="activarModoVR()">
+              🥽 Ver este ambiente en Realidad Virtual
+            </button>
+          </div>
+          <p id="desc-text" style="color:var(--marron-sub); margin-top:6px; font-size:14px;">
+            Sala comedor iluminada con luz natural todo el día, piso de madera Marrón Bajo, paredes cálidas y detalles en Azulino con vista a la calle arbolada Jr. Pumacahua.
+          </p>
+          <div id="desc-chips" style="margin-top:10px;">
+            <span class="chip">☀️ Luz Natural</span>
+            <span class="chip">🪵 Piso Marrón Bajo</span>
+            <span class="chip">💎 Detalles Azulino</span>
+            <span class="chip">🌳 Vista Arbolada</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECCIÓN 2: GALERÍA VISUAL COMPLETA (10 AMBIENTES REALES GENERADOS)
+       ======================================================================= -->
+  <section id="galeria" class="main-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>📸 GALERÍA COMPLETA: INTERIORES, FACHADA Y PISCINA EN AZOTEA</h2>
+        <p>Toca cualquier imagen para ampliarla en HD o ábrela directamente en el visor 360° y Realidad Virtual.</p>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECCIÓN 3: UBICACIÓN ESTRATÉGICA: GOOGLE MAPS & GOOGLE EARTH 3D
+       ======================================================================= -->
+  <section id="ubicacion" class="main-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>🗺️ UBICACIÓN ESTRATÉGICA: GOOGLE MAPS & GOOGLE EARTH 3D</h2>
+        <p>Jr. Brigadier Mateo Pumacahua 1616, Jesús María 15072, Lima, Perú • A 1 cuadra de Av. Salaverry.</p>
+      </div>
+
+      <div class="maps-shell">
+        <div class="maps-toolbar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="hud-btn active" id="btn-map-urbano" onclick="cambiarTipoMapa('m')">🗺️ Mapa Urbano</button>
+            <button class="hud-btn" id="btn-map-satelite" onclick="cambiarTipoMapa('k')">🛰️ Vista Satélite</button>
+            <button class="hud-btn" onclick="centrarMapaEnPunto(-12.0756, -77.0468, 'Jr. Pumacahua 1616 • Proyecto')">📍 Centrar en Pumacahua 1616</button>
+          </div>
+          <span class="chip">📌 Jesús María • Zona Residencial Consolidada</span>
+        </div>
+
+        <div class="maps-frame-box">
+          <iframe
+            id="google-map-iframe"
+            title="Mapa Interactivo Jr. Pumacahua 1616, Jesús María, Lima"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=-12.0756,-77.0468+(Jr.+Brigadier+Mateo+Pumacahua+1616,+Jesus+Maria,+Lima)&t=m&z=17&output=embed">
+          </iframe>
+        </div>
+
+        <div class="earth-actions-grid">
+          <a class="btn-earth primary"
+             href="https://earth.google.com/web/@-12.0756,-77.0468,125a,380d,35y,25h,60t,0r"
+             target="_blank" rel="noopener">
+            🌍 Abrir Vuelo 3D en Google Earth
+          </a>
+          <a class="btn-earth street"
+             href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-12.0756,-77.0468&heading=45&pitch=5"
+             target="_blank" rel="noopener">
+            🚶 Abrir Google Street View
+          </a>
+          <a class="btn-earth route"
+             href="https://www.google.com/maps/dir/?api=1&destination=-12.0756,-77.0468"
+             target="_blank" rel="noopener">
+            📍 Cómo Llegar en Google Maps
+          </a>
+        </div>
+
+        <div class="connectivity-grid">
+          <div class="conn-card" onclick="centrarMapaEnPunto(-12.0762, -77.0479, 'Av. General Salaverry (1 cdra)')">
+            <span>🛣️</span>
+            <strong>1 cdra / 1 min</strong>
+            <span>Av. Salaverry</span>
+          </div>
+          <div class="conn-card" onclick="centrarMapaEnPunto(-12.0781, -77.0419, 'Hospital Edgardo Rebagliati')">
+            <span>🏥</span>
+            <strong>3 min</strong>
+            <span>Hospital Rebagliati</span>
+          </div>
+          <div class="conn-card" onclick="centrarMapaEnPunto(-12.0789, -77.0454, 'Parque Próceres de la Independencia')">
+            <span>🌳</span>
+            <strong>4 min</strong>
+            <span>Parque Próceres</span>
+          </div>
+          <div class="conn-card" onclick="centrarMapaEnPunto(-12.0836, -77.0488, 'Universidad del Pacífico')">
+            <span>🎓</span>
+            <strong>5 min</strong>
+            <span>Univ. del Pacífico</span>
+          </div>
+          <div class="conn-card" onclick="centrarMapaEnPunto(-12.0897, -77.0525, 'Real Plaza Salaverry')">
+            <span>🛍️</span>
+            <strong>6 min</strong>
+            <span>Real Plaza Salaverry</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECCIÓN 4: PLANOS, TIPOLOGÍAS Y PRECIOS
+       ======================================================================= -->
+  <section id="planos" class="main-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>🏠 PLANOS Y UNIDADES DISPONIBLES</h2>
+        <p>Toca una habitación en el plano o selecciona un departamento para actualizar tu cuota mensual.</p>
+      </div>
+
+      <div class="planos-layout">
+        <div class="card" style="margin:0;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="chip" id="plano-badge">⭐ DEPARTAMENTO SELECCIONADO</span>
+              <h3 id="plano-titulo" style="color:var(--marron-titulo); font-size:21px; margin-top:6px;">DEPTO 201 • 68 m² • 2 DORM.</h3>
+            </div>
+            <div style="text-align:right;">
+              <b id="plano-precio" style="color:var(--azulino-principal); font-size:24px;">S/ 425,900</b><br>
+              <s id="plano-precio-antes" style="color:#9E9E9E; font-size:14px;">S/ 455,000</s>
+            </div>
+          </div>
+
+          <p id="plano-distribucion" style="margin-top:10px; color:#4E342E; font-size:14px;">
+            <strong>Distribución:</strong> Sala 18.5 m² • Cocina 7.2 m² • Dorm. Principal 12.5 m² • Dorm. Secundario • Baño Principal + Visita • Acceso a Piscina en Azotea.
+          </p>
+
+          <div class="svg-blueprint-box">
+            <div style="font-size:11px; font-weight:800; color:var(--marron-medio); margin-bottom:6px; text-align:center;">
+              👆 TOCA UN AMBIENTE EN EL PLANO PARA VER SU VISTA EN 360°
+            </div>
+            <svg viewBox="0 0 420 230" width="100%" height="auto" style="border-radius:10px; display:block;">
+              <rect x="0" y="0" width="420" height="230" fill="#FFF8F0" stroke="#8D6E63" stroke-width="3"/>
+              <g class="room-zone" onclick="activarAmbienteYModo('balcon', '360')">
+                <rect x="12" y="12" width="195" height="42" fill="#E0F2F1" stroke="#00838F" stroke-width="2"/>
+                <text x="110" y="37" text-anchor="middle" font-size="11" font-weight="bold" fill="#00695C">🌇 BALCÓN • Vista Pumacahua</text>
+              </g>
+              <g class="room-zone" onclick="activarAmbienteYModo('sala', '360')">
+                <rect x="12" y="54" width="195" height="96" fill="#EDE0D4" stroke="#5D4037" stroke-width="2"/>
+                <text x="110" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#3E2723">🛋️ SALA COMEDOR</text>
+                <text x="110" y="115" text-anchor="middle" font-size="10" fill="#6D4C41">18.5 m² • Luz Natural</text>
+              </g>
+              <g class="room-zone" onclick="activarAmbienteYModo('cocina', '360')">
+                <rect x="12" y="150" width="195" height="68" fill="#B2DFDB" stroke="#00838F" stroke-width="2"/>
+                <text x="110" y="182" text-anchor="middle" font-size="12" font-weight="bold" fill="#00695C">🍳 COCINA (7.2 m²)</text>
+                <text x="110" y="198" text-anchor="middle" font-size="10" fill="#004D40">Marrón Bajo + Azulino</text>
+              </g>
+              <g class="room-zone" onclick="activarAmbienteYModo('dorm', '360')">
+                <rect x="207" y="12" width="201" height="118" fill="#D7C4B0" stroke="#5D4037" stroke-width="2"/>
+                <text x="307" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="#3E2723">🛏️ DORM. PRINCIPAL</text>
+                <text x="307" y="85" text-anchor="middle" font-size="10" fill="#5D4037">12.5 m² • Sol de Mañana</text>
+              </g>
+              <g class="room-zone" onclick="activarAmbienteYModo('piscina', '360')">
+                <rect x="207" y="130" width="201" height="88" fill="#00B8A9" fill-opacity="0.28" stroke="#00838F" stroke-width="2"/>
+                <text x="307" y="172" text-anchor="middle" font-size="12" font-weight="bold" fill="#00695C">🏊 PISCINA EN AZOTEA</text>
+                <text x="307" y="188" text-anchor="middle" font-size="10" fill="#004D40">Acceso Incluido • Sky Deck</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="color:var(--marron-titulo); margin-bottom:10px; font-size:17px;">Selecciona tu Departamento:</h3>
+          <div class="units-grid">
+            <div class="unit-box active" id="unit-201" onclick="seleccionarUnidad(201, 425900, 455000, '68 m² • 2 Dorm.', 'Sala 18.5 m² • Cocina 7.2 m² • Dorm. Principal 12.5 m² • Dorm. Secundario • Baño Principal + Visita • Acceso a Piscina en Azotea.')">
+              <div style="font-size:13px; opacity:0.9;">☀️ DEPTO 201</div>
+              <div style="font-size:20px; margin:4px 0;">68 m²</div>
+              <div style="font-size:15px;">S/ 425,900</div>
+              <div style="font-size:11px; margin-top:6px; opacity:0.9;">✅ Disponible</div>
+            </div>
+
+            <div class="unit-box" id="unit-302" onclick="seleccionarUnidad(302, 458000, 489000, '72 m² • 2 Dorm. + Balcón', 'Sala Comedor amplia 20 m² • Cocina abierta 7.8 m² • Dorm. Principal 13.2 m² con Walk-in Closet • Acceso a Piscina en Azotea.')">
+              <div style="font-size:13px; opacity:0.9;">☀️ DEPTO 302</div>
+              <div style="font-size:20px; margin:4px 0;">72 m²</div>
+              <div style="font-size:15px;">S/ 458,000</div>
+              <div style="font-size:11px; margin-top:6px; opacity:0.9;">✅ Disponible</div>
+            </div>
+
+            <div class="unit-box" id="unit-401" onclick="seleccionarUnidad(401, 512000, 548000, '85 m² • 3 Dorm.', 'Sala Comedor 23 m² • Cocina cerrada 8.5 m² • Dorm. Principal con baño incorporado • 2 Dorm. Secundarios • Acceso a Piscina en Azotea.')">
+              <div style="font-size:13px; opacity:0.9;">☀️ DEPTO 401</div>
+              <div style="font-size:20px; margin:4px 0;">85 m²</div>
+              <div style="font-size:15px;">S/ 512,000</div>
+              <div style="font-size:11px; margin-top:6px; opacity:0.9;">✅ Disponible</div>
+            </div>
+
+            <div class="unit-box sold" onclick="mostrarToast('El Depto 501 ya se encuentra vendido. Selecciona 201, 302 o 401.')">
+              <div style="font-size:13px;">DEPTO 501</div>
+              <div style="font-size:20px; margin:4px 0;">85 m²</div>
+              <div style="font-size:14px; font-weight:900;">VENDIDO</div>
+              <div style="font-size:11px; margin-top:6px;">Separado en preventa</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:12px;">
+            <strong style="color:var(--azulino-principal);">🏊 Áreas Comunes en Azotea Incluidas</strong>
+            <p style="font-size:13px; color:var(--marron-sub); margin-top:4px;">
+              Todos los propietarios disfrutan de la Piscina Panorámica Azulino en la azotea, deck solárium en madera Marrón Bajo y zona de parrillas BBQ con vista a Jesús María.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECCIÓN 5: AVANCE DE OBRA Y CALCULADORA "SEPARA CON S/ 1,000"
+       ======================================================================= -->
+  <section class="main-section">
+    <div class="container">
+      <div class="two-col-bottom">
+        <div>
+          <div class="section-header">
+            <h2>📊 AVANCE DE OBRA</h2>
+            <p>Seguimiento real de construcción en Jr. Pumacahua 1616.</p>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;">
+              <span>Estructuras y Casco (8 Pisos + Azotea)</span>
+              <span style="color:var(--azulino-principal);">100%</span>
+            </div>
+            <div class="bar"><div class="fill" style="width:100%">100%</div></div>
+
+            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;">
+              <span>Arquitectura y Vaso de Piscina Azotea</span>
+              <span style="color:var(--azulino-principal);">62%</span>
+            </div>
+            <div class="bar"><div class="fill" style="width:62%">62%</div></div>
+
+            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;">
+              <span>Acabados (Marrón Bajo + Azulino)</span>
+              <span style="color:var(--azulino-principal);">28%</span>
+            </div>
+            <div class="bar"><div class="fill" style="width:28%">28%</div></div>
+
+            <div style="background:var(--azulino-suave); color:var(--azulino-texto); padding:12px 14px; border-radius:12px; font-weight:900; font-size:14px; margin-top:8px;">
+              🏗️ Total: 62% • Entrega Julio 2027
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-header">
+            <h2>💰 SEPARA CON S/ 1,000</h2>
+            <p>Simula tu financiamiento y bloquea el precio de preventa.</p>
+          </div>
+          <div class="calc-box">
+            <div style="font-size:12px; font-weight:800; color:var(--sol-calido);" id="calc-unit-tag">
+              Unidad seleccionada: DEPTO 201 (68 m² • 2 Dorm.)
+            </div>
+
+            <label for="precio">Precio del Departamento (S/)</label>
+            <input type="number" id="precio" value="425900" oninput="calc()">
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div>
+                <label for="ini">Cuota Inicial (%)</label>
+                <input type="number" id="ini" value="30" min="10" max="90" oninput="calc()">
+              </div>
+              <div>
+                <label for="plazo">Plazo (Años)</label>
+                <select id="plazo" onchange="calc()">
+                  <option value="10" selected>10 años</option>
+                  <option value="15">15 años</option>
+                  <option value="20">20 años</option>
+                  <option value="25">25 años</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cuota-result">
+              <div style="font-size:12px; opacity:0.9;" id="res-plazo-label">Cuota mensual referencial (10 años):</div>
+              <h3 id="res">Cuota: S/ 2,486 / mes</h3>
+              <div id="res-detalle" style="font-size:12px; color:var(--azulino-suave); margin-top:4px;">
+                Inicial: S/ 127,770 • Saldo a financiar: S/ 298,130
+              </div>
+            </div>
+
+            <button class="btn-primary" style="background:#FFFFFF; color:var(--azulino-principal);" onclick="toggleReservaForm()">
+              🔒 SEPARAR CON S/ 1,000
+            </button>
+
+            <div class="reserva-form" id="reserva-form">
+              <p style="font-size:13px; font-weight:800; margin-bottom:8px;">Completa tus datos para reservar tu unidad:</p>
+              <input type="text" id="res-nombre" placeholder="Tu nombre completo" style="margin-bottom:8px;">
+              <input type="tel" id="res-telefono" placeholder="Tu celular / WhatsApp" style="margin-bottom:10px;">
+              <button class="btn-primary" style="background:var(--sol-calido); color:var(--marron-oscuro);" onclick="confirmarSeparacion()">
+                ✅ CONFIRMAR RESERVA AHORA
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       OVERLAY DE REALIDAD VIRTUAL (VR ESTEREOSCÓPICO FULLSCREEN)
+       ======================================================================= -->
+  <div class="vr-overlay" id="vr-overlay">
+    <div class="vr-topbar">
+      <div class="vr-badge" id="vr-room-badge">🥽 VR ESTEREOSCÓPICO • SALA COMEDOR</div>
+      <div style="display:flex; gap:8px; pointer-events:auto;">
+        <button class="hud-btn" id="btn-vr-gyro" onclick="toggleGiroscopioVR()">📱 Giroscopio: ON</button>
+        <button class="btn-exit-vr" onclick="salirModoVR()">✕ SALIR DE VR</button>
+      </div>
+    </div>
+
+    <div class="vr-split-container" id="vr-split-container">
+      <canvas id="vr-canvas"></canvas>
+      <div class="vr-divider"></div>
+      <div class="vr-eye-label left">OJO IZQUIERDO</div>
+      <div class="vr-eye-label right">OJO DERECHO</div>
+      <div class="vr-gaze left"></div>
+      <div class="vr-gaze right"></div>
+    </div>
+
+    <div class="vr-bottom-bar" id="vr-bottom-bar"></div>
+  </div>
+
+  <!-- LIGHTBOX DE AMPLIACIÓN HD -->
+  <div class="lightbox-modal" id="lightbox-modal" onclick="cerrarLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="Vista Ampliada Pumacahua 1616">
+      <div class="lightbox-footer">
+        <div>
+          <h3 id="lightbox-title" style="color:var(--marron-titulo); font-size:18px;">Ambiente</h3>
+          <p id="lightbox-desc" style="color:var(--marron-sub); font-size:13px;">Descripción</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-primary" style="width:auto; padding:10px 18px; font-size:13px;" id="lightbox-btn-360">
+            🔄 Abrir en 360° / VR
+          </button>
+          <button class="btn-secondary" style="width:auto; margin:0; padding:10px 16px; font-size:13px;" onclick="cerrarLightbox()">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a class="wa-float" href="https://wa.me/51999999999?text=Hola,%20quiero%20informaci%C3%B3n%20de%20Pumacahua%201616%20con%20Piscina%20en%20Azotea" target="_blank" rel="noopener">
+    💬 QUIERO SEPARAR - WHATSAPP
+  </a>
+
+  <!-- =======================================================================
+       MOTOR JAVASCRIPT 100% AUTÓNOMO (RENDERS FOTORREALISTAS + 360° + 3D + 4D + VR)
+       ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. CATÁLOGO DE 10 AMBIENTES ARQUITECTÓNICOS (INCLUYE PISCINA EN AZOTEA)
+    // =========================================================================
+    const AMBIENTES = {
+      sala: {
+        id: 'sala',
+        categoria: 'Interior • Depto Piloto',
+        emoji: '🛋️',
+        nombre: 'Sala Comedor',
+        titulo: 'SALA COMEDOR - 18.5 m²',
+        fotoRealUrl: 'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1440&q=85',
+        descripcion: 'Amplia sala comedor con piso de madera Marrón Bajo, muros crema luminosos, sofá moderno con cojines Azulino, comedor de madera y ventanales de piso a techo con sol y árboles.',
+        chips: ['☀️ Luz Natural', '🪵 Piso Marrón Bajo', '💎 Detalles Azulino', '🌳 Vista Arbolada'],
+        hotspots: [
+          { x: 0.25, y: 0.45, titulo: 'Ventanales Luz Natural', desc: 'Ingreso pleno de sol de mañana y vista directa a la arboleda de Jr. Pumacahua.', destino: 'balcon', labelDestino: 'Salir al Balcón →' },
+          { x: 0.54, y: 0.72, titulo: 'Piso Madera Marrón Bajo', desc: 'Acabado cálido estructurado de alta durabilidad y confort acústico.', destino: 'cocina', labelDestino: 'Ver Cocina →' },
+          { x: 0.34, y: 0.62, titulo: 'Textiles y Acentos Azulino', desc: 'Paleta equilibrada entre madera marrón bajo (#8D6E63) y tonos azulino (#00838F).', destino: null }
+        ]
+      },
+      cocina: {
+        id: 'cocina',
+        categoria: 'Interior • Depto Piloto',
+        emoji: '🍳',
+        nombre: 'Cocina Moderna',
+        titulo: 'COCINA - 7.2 m²',
+        fotoRealUrl: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1440&q=85',
+        descripcion: 'Cocina clara y funcional con muebles bajos en madera Marrón Bajo, tablero de cuarzo blanco, salpicadero cerámico Azulino brillante y ventanal de iluminación natural.',
+        chips: ['☀️ Ventanal Natural', '🪵 Muebles Marrón Bajo', '💎 Cerámico Azulino', '✨ Cuarzo Blanco'],
+        hotspots: [
+          { x: 0.22, y: 0.52, titulo: 'Salpicadero Cerámico Azulino', desc: 'Revestimiento esmaltado brillante fácil de limpiar que refleja la luz natural.', destino: null },
+          { x: 0.50, y: 0.44, titulo: 'Ventanal de Ventilación Natural', desc: 'Cocina 100% iluminada y ventilada naturalmente durante todo el día.', destino: 'sala', labelDestino: 'Volver a Sala →' },
+          { x: 0.72, y: 0.72, titulo: 'Muebles Bajos Marrón Bajo', desc: 'Carpintería texturizada resistente a la humedad con cierre suave.', destino: null }
+        ]
+      },
+      dorm: {
+        id: 'dorm',
+        categoria: 'Interior • Depto Piloto',
+        emoji: '🛏️',
+        nombre: 'Dormitorio Principal',
+        titulo: 'DORMITORIO PRINCIPAL - 12.5 m²',
+        fotoRealUrl: 'https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1440&q=85',
+        descripcion: 'Dormitorio principal con sol de mañana, clóset empotrado de piso a techo en madera Marrón Bajo, ropa de cama blanca con manta Azulino y cortinas livianas.',
+        chips: ['☀️ Sol de Mañana', '🪵 Clóset Marrón Bajo', '💎 Textiles Azulino', '🌬️ Ventilado'],
+        hotspots: [
+          { x: 0.16, y: 0.46, titulo: 'Clóset Completo Marrón Bajo', desc: 'Diseño de piso a techo con puertas de veta natural y amplia capacidad.', destino: null },
+          { x: 0.50, y: 0.65, titulo: 'Ropa de Cama & Acento Azulino', desc: 'Combinación serena de crema, marrón bajo y azulino para máximo descanso.', destino: 'bano', labelDestino: 'Ver Baño Principal →' },
+          { x: 0.82, y: 0.45, titulo: 'Ventanal con Rayos de Sol', desc: 'Orientación solar óptima en Jesús María con entrada de luz suave.', destino: null }
+        ]
+      },
+      balcon: {
+        id: 'balcon',
+        categoria: 'Interior / Exterior • Vista',
+        emoji: '🌇',
+        nombre: 'Balcón Arbolado',
+        titulo: 'BALCÓN - Vista Pumacahua',
+        fotoRealUrl: 'https://images.unsplash.com/photo-1509635214689-98ef31ec7e82?auto=format&fit=crop&w=1440&q=85',
+        descripcion: 'Balcón terraza con deck de madera Marrón Bajo, baranda de vidrio con perfilería Azulino, butacas lounge y plantas frente a los árboles de Jr. Pumacahua.',
+        chips: ['🌳 Vista Pumacahua', '🪵 Deck Marrón Bajo', '💎 Perfilería Azulino', '☀️ Día de Sol'],
+        hotspots: [
+          { x: 0.50, y: 0.35, titulo: 'Vista Panorámica Arbolada', desc: 'A 1 cuadra de Av. Salaverry, rodeado de áreas verdes y tranquilidad residencial.', destino: 'piscina', labelDestino: 'Subir a Piscina Azotea →' },
+          { x: 0.52, y: 0.76, titulo: 'Deck Exterior Marrón Bajo', desc: 'Piso antideslizante de alta resistencia solar ideal para terraza privada.', destino: 'sala', labelDestino: 'Entrar a la Sala →' }
+        ]
+      },
+      bano: {
+        id: 'bano',
+        categoria: 'Interior • Depto Piloto',
+        emoji: '🚿',
+        nombre: 'Baño Principal',
+        titulo: 'BAÑO PRINCIPAL - Acabados Premium',
+        fotoRealUrl: 'https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=1440&q=85',
+        descripcion: 'Baño principal con mueble flotante en madera Marrón Bajo, tablero tipo mármol blanco, espejo retroiluminado y ducha walk-in con enchape Azulino y ventana natural.',
+        chips: ['💎 Ducha Enchape Azulino', '🪵 Mueble Marrón Bajo', '☀️ Luz Natural', '✨ Espejo LED'],
+        hotspots: [
+          { x: 0.25, y: 0.64, titulo: 'Mueble Flotante Marrón Bajo', desc: 'Cajoneras amplias en madera cálida con lavabo bajo tablero de mármol.', destino: 'dorm', labelDestino: 'Volver a Dormitorio →' },
+          { x: 0.66, y: 0.46, titulo: 'Ducha Walk-In Enchape Azulino', desc: 'Cerámico vitrificado tono azulino con mampara de vidrio templado y ventana.', destino: null }
+        ]
+      },
+      piscina: {
+        id: 'piscina',
+        categoria: 'Área Común • Sky Pool Azotea',
+        emoji: '🏊',
+        nombre: 'Piscina en Azotea',
+        titulo: 'PISCINA PANORÁMICA EN AZOTEA - Sky Deck',
+        fotoRealUrl: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1440&q=85',
+        descripcion: 'Piscina temperada en la azotea con revestimiento Azulino cristalino, deck solárium en madera Marrón Bajo, reposeras lounge con colchonetas Azulino, pérgola de sombra y vista 360° a Jesús María.',
+        chips: ['🏊 Piscina Agua Azulino', '🪵 Deck Marrón Bajo', '☀️ Solárium Todo el Día', '🌳 Vista 360° Parques'],
+        hotspots: [
+          { x: 0.45, y: 0.65, titulo: 'Vaso de Piscina Revestimiento Azulino', desc: 'Piscina panorámica con bordes en piedra clara, iluminación subacuática LED y reflejos solares.', destino: null },
+          { x: 0.20, y: 0.56, titulo: 'Solárium Madera Marrón Bajo + Reposeras', desc: 'Deck ecológico de alta resistencia térmica con camastros y sombrillas.', destino: 'rooftop', labelDestino: 'Ir a Terraza BBQ →' },
+          { x: 0.78, y: 0.36, titulo: 'Vista Panorámica Jesús María', desc: 'Baranda perimetral de cristal templado con vista despejada hacia Av. Salaverry y parques.', destino: 'fachada', labelDestino: 'Ver Fachada Exterior →' }
+        ]
+      },
+      rooftop: {
+        id: 'rooftop',
+        categoria: 'Área Común • Rooftop BBQ',
+        emoji: '🍖',
+        nombre: 'Terraza BBQ Azotea',
+        titulo: 'TERRAZA SOCIAL Y PARRILLAS - Junto a Piscina',
+        fotoRealUrl: 'https://images.unsplash.com/photo-1602941525421-8f8b81d3edbb?auto=format&fit=crop&w=1440&q=85',
+        descripcion: 'Azotea social integrada a la piscina, con pérgola en madera Marrón Bajo, sofá seccional Azulino, estación de parrilla BBQ en acero inoxidable y vista abierta a Jesús María.',
+        chips: ['🏊 Integrada a Piscina', '🪵 Pérgola Marrón Bajo', '💎 Lounge Azulino', '🔥 Zona Parrillas'],
+        hotspots: [
+          { x: 0.28, y: 0.62, titulo: 'Pérgola Marrón Bajo + Lounge Azulino', desc: 'Sol y sombra arquitectónico de madera con mobiliario exterior impermeable azulino.', destino: 'piscina', labelDestino: 'Ver Piscina Azotea →' },
+          { x: 0.76, y: 0.64, titulo: 'Estación BBQ & Barra Social', desc: 'Parrilla en acero inoxidable, tablero de granito y muebles en madera marrón bajo.', destino: 'sala', labelDestino: 'Ir al Departamento →' }
+        ]
+      },
+      fachada: {
+        id: 'fachada',
+        categoria: 'Exterior • Arquitectura',
+        emoji: '🏢',
+        nombre: 'Fachada con Piscina',
+        titulo: 'FACHADA EXTERIOR - Jr. Pumacahua 1616',
+        fotoRealUrl: 'https://images.unsplash.com/photo-1628133287836-40bd5453bed1?auto=format&fit=crop&w=1440&q=85',
+        descripcion: 'Edificio moderno de 8 pisos coronado por la Piscina Panorámica y pérgola en la azotea, con celosías de madera Marrón Bajo, piedra beige y balcones de vidrio Azulino en calle arbolada.',
+        chips: ['🏊 Piscina en Azotea', '🪵 Celosías Marrón Bajo', '💎 Vidrio Azulino', '🌳 Calle Arbolada'],
+        hotspots: [
+          { x: 0.48, y: 0.14, titulo: 'Coronación con Piscina en Azotea', desc: 'Último nivel equipado con piscina panorámica azulino, pérgola de madera y terraza BBQ.', destino: 'piscina', labelDestino: 'Subir a la Piscina →' },
+          { x: 0.45, y: 0.44, titulo: 'Balcones con Vidrio Azulino', desc: 'Barandas laminadas con tintado azulino y jardineras integradas en cada nivel.', destino: 'balcon', labelDestino: 'Ver Balcón →' },
+          { x: 0.50, y: 0.74, titulo: 'Ingreso Peatonal y Lobby', desc: 'Acceso seguro en esquina arbolada con doble altura acristalada.', destino: 'lobby', labelDestino: 'Entrar al Lobby →' }
+        ]
+      },
+      aerea: {
+        id: 'aerea',
+        categoria: 'Exterior • Vista Drone 3D',
+        emoji: '🚁',
+        nombre: 'Vista Aérea Drone',
+        titulo: 'VISTA AÉREA DRONE - Piscina en Azotea y Entorno',
+        fotoRealUrl: 'https://images.unsplash.com/photo-1483621112936-a9b036631bf2?auto=format&fit=crop&w=1440&q=85',
+        descripcion: 'Perspectiva aérea estilo drone sobre Jr. Pumacahua 1616 mostrando la piscina azulino en la azotea, el deck marrón bajo, los 8 niveles y su cercanía a Av. Salaverry y parques.',
+        chips: ['🏊 Piscina Visible en Azotea', '🚁 Vista Drone', '📍 A 1 cdra. Salaverry', '🌳 Pulmón Verde'],
+        hotspots: [
+          { x: 0.48, y: 0.22, titulo: 'Piscina & Rooftop en Azotea', desc: 'Vista cenital de la piscina azulino y el solárium de madera marrón bajo en la cubierta.', destino: 'piscina', labelDestino: 'Explorar Piscina 360° →' },
+          { x: 0.48, y: 0.68, titulo: 'Jr. Pumacahua 1616 • Acceso', desc: 'Calle residencial arbolada con conexión directa a Av. Salaverry.', destino: 'fachada', labelDestino: 'Ver Fachada Peatonal →' }
+        ]
+      },
+      lobby: {
+        id: 'lobby',
+        categoria: 'Área Común • Ingreso',
+        emoji: '🛎️',
+        nombre: 'Lobby Principal',
+        titulo: 'LOBBY DE INGRESO - Doble Altura',
+        fotoRealUrl: 'https://images.unsplash.com/photo-1702014861736-d62834317c5e?auto=format&fit=crop&w=1440&q=85',
+        descripcion: 'Recepción de doble altura bañada en sol, revestida en paneles de madera Marrón Bajo, piso travertino claro, sala de espera y counter con detalle Azulino iluminado.',
+        chips: ['☀️ Doble Altura Iluminada', '🪵 Madera Marrón Bajo', '💎 Counter Azulino', '🛡️ Seguridad 24/7'],
+        hotspots: [
+          { x: 0.72, y: 0.66, titulo: 'Counter de Recepción Azulino', desc: 'Módulo de atención en piedra oscura con panel texturizado azulino retroiluminado.', destino: null },
+          { x: 0.24, y: 0.65, titulo: 'Sala de Espera con Luz Natural', desc: 'Butacas ergonómicas con cojines azulino frente a mamparas de piso a techo.', destino: 'piscina', labelDestino: 'Subir a Piscina Azotea →' }
+        ]
+      }
+    };
+
+    const imagenesCargadas = {};
+
+    // =========================================================================
+    // 2. MOTOR DE RENDERIZADO ARQUITECTÓNICO FOTORREALISTA (D5 STYLE PROCEDURAL)
+    // =========================================================================
+    function dibujarCieloYSol(ctx, w, h, x0, y0, x1, y1, sunRatioX = 0.72) {
+      const grad = ctx.createLinearGradient(0, y0, 0, y1);
+      grad.addColorStop(0, '#29B6F6');
+      grad.addColorStop(0.45, '#81D4FA');
+      grad.addColorStop(0.85, '#E1F5FE');
+      grad.addColorStop(1, '#FFF9C4');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+
+      // Nubes suaves realistas
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+      for (let i = 0; i < 4; i++) {
+        const cx = x0 + (x1 - x0) * (0.18 + i * 0.22);
+        const cy = y0 + (y1 - y0) * (0.18 + (i % 2) * 0.1);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 75, 16, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx + 35, cy - 6, 52, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Sol radiante con halo atmosférico
+      const sx = x0 + (x1 - x0) * sunRatioX;
+      const sy = y0 + (y1 - y0) * 0.22;
+      const sunGlow = ctx.createRadialGradient(sx, sy, 8, sx, sy, 120);
+      sunGlow.addColorStop(0, 'rgba(255,255,245,1)');
+      sunGlow.addColorStop(0.25, 'rgba(255,245,157,0.75)');
+      sunGlow.addColorStop(0.6, 'rgba(255,224,130,0.22)');
+      sunGlow.addColorStop(1, 'rgba(255,224,130,0)');
+      ctx.fillStyle = sunGlow;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 120, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function dibujarArbolesFondo(ctx, x0, yBase, ancho, escala = 1) {
+      for (let x = x0; x < x0 + ancho; x += 58 * escala) {
+        const r = (28 + (x % 19)) * escala;
+        // Tronco
+        ctx.fillStyle = '#4E342E';
+        ctx.fillRect(x - 4 * escala, yBase - 38 * escala, 8 * escala, 38 * escala);
+        // Copa sombra profunda
+        ctx.fillStyle = '#1B5E20';
+        ctx.beginPath();
+        ctx.arc(x + 4 * escala, yBase - 40 * escala, r, 0, Math.PI * 2);
+        ctx.fill();
+        // Copa media
+        ctx.fillStyle = '#2E7D32';
+        ctx.beginPath();
+        ctx.arc(x, yBase - 44 * escala, r * 0.94, 0, Math.PI * 2);
+        ctx.fill();
+        // Copa iluminada por el sol
+        ctx.fillStyle = '#66BB6A';
+        ctx.beginPath();
+        ctx.arc(x - r * 0.25, yBase - 50 * escala, r * 0.68, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function dibujarPisoMadera(ctx, w, h, yHorizonte) {
+      const floorGrad = ctx.createLinearGradient(0, yHorizonte, 0, h);
+      floorGrad.addColorStop(0, '#C5A288');
+      floorGrad.addColorStop(0.45, '#A67F63');
+      floorGrad.addColorStop(1, '#795548');
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, yHorizonte, w, h - yHorizonte);
+
+      // Tablones en perspectiva con vetas sutiles
+      ctx.strokeStyle = 'rgba(62, 39, 35, 0.28)';
+      ctx.lineWidth = 1.5;
+      for (let i = -10; i <= 20; i++) {
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5 + (i - 5) * 42, yHorizonte);
+        ctx.lineTo(w * 0.5 + (i - 5) * 165, h);
+        ctx.stroke();
+      }
+      for (let y = yHorizonte + 16; y < h; y += 24) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      // Brillo especular suave de luz natural en el piso
+      const spec = ctx.createLinearGradient(w * 0.2, yHorizonte, w * 0.6, h);
+      spec.addColorStop(0, 'rgba(255, 248, 225, 0.24)');
+      spec.addColorStop(1, 'rgba(255, 248, 225, 0)');
+      ctx.fillStyle = spec;
+      ctx.fillRect(0, yHorizonte, w, h - yHorizonte);
+    }
+
+    function dibujarPlantaInterior(ctx, x, yBase, escala = 1) {
+      // Maceta crema/marrón
+      ctx.fillStyle = '#D7C4B0';
+      ctx.beginPath();
+      ctx.moveTo(x - 18 * escala, yBase - 36 * escala);
+      ctx.lineTo(x + 18 * escala, yBase - 36 * escala);
+      ctx.lineTo(x + 13 * escala, yBase);
+      ctx.lineTo(x - 13 * escala, yBase);
+      ctx.closePath();
+      ctx.fill();
+      // Hojas tropicales
+      const hojas = [[-16, -58, -0.4], [0, -72, 0], [16, -60, 0.4], [-10, -48, -0.6], [12, -48, 0.6]];
+      hojas.forEach(([dx, dy, ang]) => {
+        ctx.save();
+        ctx.translate(x + dx * escala, yBase + dy * escala);
+        ctx.rotate(ang);
+        ctx.fillStyle = '#2E7D32';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 10 * escala, 22 * escala, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    function dibujarAguaPiscinaRealista(ctx, pts, sunX) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath();
+      ctx.clip();
+
+      const minY = Math.min(...pts.map(p => p[1]));
+      const maxY = Math.max(...pts.map(p => p[1]));
+      const minX = Math.min(...pts.map(p => p[0]));
+      const maxX = Math.max(...pts.map(p => p[0]));
+
+      // Degradado de agua cristalina Azulino (#00B8A9 -> #00838F -> #006064)
+      const waterGrad = ctx.createLinearGradient(minX, minY, maxX, maxY);
+      waterGrad.addColorStop(0, '#4DD0E1');
+      waterGrad.addColorStop(0.35, '#00ACC1');
+      waterGrad.addColorStop(0.7, '#00838F');
+      waterGrad.addColorStop(1, '#006064');
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(minX, minY, maxX - minX, maxY - minY);
+
+      // Cáusticas y ondas de luz solar en el agua
+      ctx.strokeStyle = 'rgba(224, 247, 250, 0.42)';
+      ctx.lineWidth = 2;
+      for (let y = minY + 12; y < maxY; y += 16) {
+        ctx.beginPath();
+        for (let x = minX; x <= maxX; x += 22) {
+          const waveY = y + Math.sin(x * 0.04 + y * 0.1) * 3.5;
+          if (x === minX) ctx.moveTo(x, waveY);
+          else ctx.lineTo(x, waveY);
+        }
+        ctx.stroke();
+      }
+
+      // Reflejo solar brillante sobre el agua
+      const refl = ctx.createRadialGradient(sunX, minY + (maxY - minY) * 0.35, 6, sunX, minY + (maxY - minY) * 0.35, 140);
+      refl.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
+      refl.addColorStop(0.4, 'rgba(178, 235, 242, 0.32)');
+      refl.addColorStop(1, 'rgba(0, 184, 169, 0)');
+      ctx.fillStyle = refl;
+      ctx.fillRect(minX, minY, maxX - minX, maxY - minY);
+
+      ctx.restore();
+
+      // Borde de piedra travertino claro alrededor de la piscina
+      ctx.strokeStyle = '#FFF8F0';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    function generarRenderAmbiente(id) {
+      const c = document.createElement('canvas');
+      c.width = 1440;
+      c.height = 810;
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+
+      if (id === 'sala') {
+        ctx.fillStyle = '#FFF8F0';
+        ctx.fillRect(0, 0, w, h * 0.66);
+        // Techo con iluminación indirecta
+        ctx.fillStyle = '#F5EBE0';
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w * 0.86, h * 0.13); ctx.lineTo(w * 0.14, h * 0.13);
+        ctx.closePath(); ctx.fill();
+
+        dibujarPisoMadera(ctx, w, h, h * 0.66);
+
+        // Gran ventanal izquierdo con vista arbolada y sol
+        dibujarCieloYSol(ctx, w, h, 90, 95, 540, h * 0.66, 0.65);
+        dibujarArbolesFondo(ctx, 100, h * 0.66, 430, 1.2);
+        ctx.strokeStyle = '#4E342E';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(90, 95, 450, h * 0.66 - 95);
+        ctx.beginPath(); ctx.moveTo(315, 95); ctx.lineTo(315, h * 0.66); ctx.stroke();
+
+        // Haces de luz solar entrando
+        const beam = ctx.createLinearGradient(120, 150, 860, h);
+        beam.addColorStop(0, 'rgba(255, 248, 225, 0.45)');
+        beam.addColorStop(1, 'rgba(255, 248, 225, 0.0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(90, 140); ctx.lineTo(540, 140); ctx.lineTo(960, h); ctx.lineTo(260, h);
+        ctx.closePath(); ctx.fill();
+
+        // Alfombra + Sofá moderno con cojines Azulino
+        ctx.fillStyle = '#EDE0D4';
+        ctx.fillRect(240, h * 0.72, 530, 185);
+        ctx.fillStyle = '#D7C4B0';
+        ctx.fillRect(275, h * 0.55, 410, 120);
+        ctx.fillStyle = '#EADBC8';
+        ctx.fillRect(265, h * 0.63, 430, 72);
+        ctx.fillStyle = '#00838F';
+        ctx.fillRect(300, h * 0.56, 58, 52);
+        ctx.fillStyle = '#00B8A9';
+        ctx.fillRect(368, h * 0.57, 52, 48);
+        ctx.fillStyle = '#00838F';
+        ctx.fillRect(595, h * 0.56, 58, 52);
+
+        // Mesa de centro Marrón Bajo
+        ctx.fillStyle = '#8D6E63';
+        ctx.fillRect(370, h * 0.75, 235, 36);
+        ctx.fillStyle = '#5D4037';
+        ctx.fillRect(388, h * 0.79, 16, 48);
+        ctx.fillRect(572, h * 0.79, 16, 48);
+
+        // Comedor Madera Marrón Bajo (Derecha)
+        ctx.fillStyle = '#795548';
+        ctx.fillRect(880, h * 0.63, 375, 25);
+        ctx.fillRect(910, h * 0.66, 20, 130);
+        ctx.fillRect(1205, h * 0.66, 20, 130);
+        [915, 1015, 1115].forEach(sx => {
+          ctx.fillStyle = '#A1887F';
+          ctx.fillRect(sx, h * 0.53, 62, 78);
+          ctx.fillStyle = '#00838F';
+          ctx.fillRect(sx + 6, h * 0.62, 50, 16);
+        });
+
+        dibujarPlantaInterior(ctx, 795, h * 0.67, 1.35);
+
+        // Cuadros decorativos
+        ctx.strokeStyle = '#8D6E63';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(920, 185, 105, 145);
+        ctx.fillStyle = '#E0F2F1';
+        ctx.fillRect(925, 190, 95, 135);
+        ctx.strokeRect(1065, 185, 105, 145);
+        ctx.fillStyle = '#D7C4B0';
+        ctx.fillRect(1070, 190, 95, 135);
+
+      } else if (id === 'cocina') {
+        ctx.fillStyle = '#FFF8F0';
+        ctx.fillRect(0, 0, w, h * 0.68);
+        dibujarPisoMadera(ctx, w, h, h * 0.68);
+
+        dibujarCieloYSol(ctx, w, h, 530, 95, 910, 440, 0.55);
+        dibujarArbolesFondo(ctx, 540, 440, 360, 0.9);
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(530, 95, 380, 345);
+
+        // Reposteros superiores blancos con luz LED cálida inferior
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(90, 75, 405, 190);
+        ctx.fillRect(945, 75, 405, 190);
+        ctx.fillStyle = '#FFE082';
+        ctx.fillRect(90, 263, 405, 5);
+        ctx.fillRect(945, 263, 405, 5);
+
+        // Salpicadero Cerámico Azulino brillante
+        const tealGrad = ctx.createLinearGradient(0, 268, 0, 445);
+        tealGrad.addColorStop(0, '#00838F');
+        tealGrad.addColorStop(0.5, '#00B8A9');
+        tealGrad.addColorStop(1, '#00695C');
+        ctx.fillStyle = tealGrad;
+        ctx.fillRect(90, 268, 405, 175);
+        ctx.fillRect(945, 268, 405, 175);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 1.5;
+        for (let x = 110; x < 495; x += 26) {
+          ctx.beginPath(); ctx.moveTo(x, 268); ctx.lineTo(x, 443); ctx.stroke();
+        }
+        for (let x = 965; x < 1350; x += 26) {
+          ctx.beginPath(); ctx.moveTo(x, 268); ctx.lineTo(x, 443); ctx.stroke();
+        }
+
+        // Tablero de cuarzo blanco
+        ctx.fillStyle = '#FAFAFA';
+        ctx.fillRect(80, 442, 425, 24);
+        ctx.fillRect(935, 442, 425, 24);
+
+        // Muebles bajos Marrón Bajo
+        ctx.fillStyle = '#8D6E63';
+        ctx.fillRect(90, 466, 405, 195);
+        ctx.fillRect(945, 466, 405, 195);
+        ctx.strokeStyle = '#5D4037';
+        ctx.lineWidth = 3;
+        for (let x = 90; x < 495; x += 101) ctx.strokeRect(x, 466, 101, 195);
+        for (let x = 945; x < 1350; x += 101) ctx.strokeRect(x, 466, 101, 195);
+
+        // Isla central con tablero cuarzo y base Marrón Bajo
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(605, 490, 330, 22);
+        ctx.fillStyle = '#A17A5E';
+        ctx.fillRect(618, 512, 304, 175);
+
+      } else if (id === 'dorm') {
+        ctx.fillStyle = '#FFF8F0';
+        ctx.fillRect(0, 0, w, h * 0.67);
+        dibujarPisoMadera(ctx, w, h, h * 0.67);
+
+        // Clóset empotrado Marrón Bajo
+        ctx.fillStyle = '#9C7A63';
+        ctx.fillRect(70, 80, 315, h * 0.67 - 80);
+        ctx.strokeStyle = '#5D4037';
+        ctx.lineWidth = 3;
+        for (let x = 70; x < 385; x += 78.75) {
+          ctx.strokeRect(x, 80, 78.75, h * 0.67 - 80);
+        }
+
+        // Ventanal con sol de mañana
+        dibujarCieloYSol(ctx, w, h, 1020, 80, 1360, h * 0.67, 0.5);
+        dibujarArbolesFondo(ctx, 1030, h * 0.67, 320, 1.05);
+        ctx.strokeStyle = '#4E342E';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(1020, 80, 340, h * 0.67 - 80);
+
+        // Cama Queen con detalles Azulino
+        ctx.fillStyle = '#D7C4B0';
+        ctx.fillRect(515, 345, 385, 145);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(498, 465, 420, 175);
+        ctx.fillStyle = '#F5EBE0';
+        ctx.fillRect(538, 430, 150, 50);
+        ctx.fillRect(722, 430, 150, 50);
+        ctx.fillStyle = '#00838F';
+        ctx.fillRect(645, 442, 122, 42);
+        ctx.fillStyle = '#00838F';
+        ctx.fillRect(498, 555, 420, 65);
+
+        // Mesas de noche Marrón Bajo
+        ctx.fillStyle = '#8D6E63';
+        ctx.fillRect(410, 488, 78, 106);
+        ctx.fillRect(928, 488, 78, 106);
+        dibujarPlantaInterior(ctx, 965, h * 0.68, 1.2);
+
+      } else if (id === 'balcon') {
+        dibujarCieloYSol(ctx, w, h, 0, 0, w, h * 0.65, 0.72);
+        dibujarArbolesFondo(ctx, 40, h * 0.64, w - 80, 1.45);
+
+        ctx.fillStyle = '#F5EBE0';
+        ctx.fillRect(470, 215, 180, 235);
+        ctx.fillRect(695, 245, 215, 205);
+
+        dibujarPisoMadera(ctx, w, h, h * 0.65);
+
+        // Baranda de vidrio con pasamanos Azulino
+        ctx.fillStyle = 'rgba(224, 242, 241, 0.36)';
+        ctx.fillRect(90, h * 0.44, w - 180, h * 0.21);
+        ctx.fillStyle = '#00838F';
+        ctx.fillRect(90, h * 0.44, w - 180, 14);
+
+        // Butacas exteriores y mesita
+        ctx.fillStyle = '#D7C4B0';
+        ctx.fillRect(315, h * 0.54, 175, 160);
+        ctx.fillRect(925, h * 0.54, 175, 160);
+        ctx.fillStyle = '#00838F';
+        ctx.fillRect(350, h * 0.56, 62, 50);
+        ctx.fillRect(960, h * 0.56, 62, 50);
+        ctx.fillStyle = '#8D6E63';
+        ctx.beginPath(); ctx.arc(710, h * 0.67, 58, 0, Math.PI * 2); ctx.fill();
+        dibujarPlantaInterior(ctx, 185, h * 0.68, 1.3);
+        dibujarPlantaInterior(ctx, 1235, h * 0.68, 1.3);
+
+      } else if (id === 'bano') {
+        ctx.fillStyle = '#FFF8F0';
+        ctx.fillRect(0, 0, w, h * 0.72);
+        // Piso porcelanato claro
+        ctx.fillStyle = '#EDE0D4';
+        ctx.fillRect(0, h * 0.72, w, h * 0.28);
+
+        // Espejo retroiluminado LED cálido (Izquierda)
+        ctx.fillStyle = '#FFE082';
+        ctx.fillRect(145, 130, 390, 235);
+        ctx.fillStyle = '#E0F7FA';
+        ctx.fillRect(155, 140, 370, 215);
+
+        // Tablero mármol blanco + Mueble flotante Marrón Bajo
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(120, 410, 440, 24);
+        ctx.fillStyle = '#8D6E63';
+        ctx.fillRect(130, 434, 420, 135);
+        ctx.strokeStyle = '#5D4037';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(130, 434, 210, 135);
+        ctx.strokeRect(340, 434, 210, 135);
+        dibujarPlantaInterior(ctx, 185, 410, 0.75);
+
+        // Ducha Walk-In con enchape Azulino y ventana natural (Derecha)
+        const showerTeal = ctx.createLinearGradient(730, 90, 730, h * 0.72);
+        showerTeal.addColorStop(0, '#00838F');
+        showerTeal.addColorStop(0.5, '#00B8A9');
+        showerTeal.addColorStop(1, '#00695C');
+        ctx.fillStyle = showerTeal;
+        ctx.fillRect(730, 90, 580, h * 0.72 - 90);
+
+        // Líneas verticales cerámicas
+        ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+        ctx.lineWidth = 1.5;
+        for (let x = 750; x < 1310; x += 26) {
+          ctx.beginPath(); ctx.moveTo(x, 90); ctx.lineTo(x, h * 0.72); ctx.stroke();
+        }
+
+        // Ventana iluminada en ducha
+        ctx.fillStyle = '#FFFDE7';
+        ctx.fillRect(940, 145, 190, 240);
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(940, 145, 190, 240);
+
+        // Mampara de cristal templado
+        ctx.fillStyle = 'rgba(224, 242, 241, 0.22)';
+        ctx.fillRect(720, 90, 320, h * 0.72 - 90);
+        ctx.strokeStyle = '#00838F';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(720, 90, 320, h * 0.72 - 90);
+
+      } else if (id === 'piscina') {
+        // PISCINA PANORÁMICA EN LA AZOTEA (SKY POOL)
+        dibujarCieloYSol(ctx, w, h, 0, 0, w, h * 0.44, 0.76);
+
+        // Horizonte urbano y parques verdes de Jesús María vistos desde la azotea
+        ctx.fillStyle = '#CFD8DC';
+        ctx.fillRect(0, h * 0.36, w, h * 0.12);
+        // Edificios lejanos
+        [60, 210, 890, 1080, 1260].forEach((bx, idx) => {
+          ctx.fillStyle = idx % 2 === 0 ? '#ECEFF1' : '#E0E0E0';
+          ctx.fillRect(bx, h * 0.27 + (idx % 3) * 18, 110, 140);
+        });
+        dibujarArbolesFondo(ctx, 20, h * 0.48, w - 40, 1.15);
+
+        // Baranda perimetral de vidrio templado con pasamanos Azulino
+        ctx.fillStyle = 'rgba(224, 247, 250, 0.35)';
+        ctx.fillRect(0, h * 0.39, w, h * 0.09);
+        ctx.fillStyle = '#00838F';
+        ctx.fillRect(0, h * 0.39, w, 9);
+
+        // Deck solárium en madera Marrón Bajo en toda la azotea
+        dibujarPisoMadera(ctx, w, h, h * 0.48);
+
+        // Pérgola sol y sombra en madera Marrón Bajo (Izquierda)
+        ctx.fillStyle = '#6D4C41';
+        ctx.fillRect(45, 70, 24, h * 0.56);
+        ctx.fillRect(435, 70, 24, h * 0.56);
+        ctx.fillStyle = '#8D6E63';
+        ctx.fillRect(30, 58, 450, 26);
+        for (let x = 55; x < 450; x += 38) {
+          ctx.fillRect(x, 84, 14, 28);
+        }
+
+        // Vaso de la Piscina Panorámica Azulino en perspectiva central-derecha
+        const poolPts = [
+          [530, h * 0.53],
+          [1350, h * 0.53],
+          [1410, h * 0.89],
+          [430, h * 0.89]
+        ];
+        dibujarAguaPiscinaRealista(ctx, poolPts, w * 0.74);
+
+        // Escalera de acero inoxidable entrando a la piscina
+        ctx.strokeStyle = '#ECEFF1';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(575, h * 0.50); ctx.lineTo(575, h * 0.58);
+        ctx.moveTo(605, h * 0.50); ctx.lineTo(605, h * 0.58);
+        ctx.stroke();
+
+        // Camastros / Reposeras en deck izquierdo con colchonetas Azulino
+        [110, 275].forEach(rx => {
+          // Estructura madera Marrón Bajo
+          ctx.fillStyle = '#5D4037';
+          ctx.fillRect(rx, h * 0.64, 125, 165);
+          // Colchoneta Azulino
+          ctx.fillStyle = '#00838F';
+          ctx.fillRect(rx + 8, h * 0.65, 109, 145);
+          // Respaldo inclinado + almohada crema
+          ctx.fillStyle = '#00B8A9';
+          ctx.fillRect(rx + 8, h * 0.65, 109, 52);
+          ctx.fillStyle = '#FFF8F0';
+          ctx.fillRect(rx + 28, h * 0.67, 68, 22);
+        });
+
+        // Jardineras tropicales bordeando la azotea
+        dibujarPlantaInterior(ctx, 485, h * 0.53, 1.15);
+        dibujarPlantaInterior(ctx, 1375, h * 0.54, 1.2);
+
+      } else if (id === 'rooftop') {
+        dibujarCieloYSol(ctx, w, h, 0, 0, w, h * 0.54, 0.72);
+        dibujarArbolesFondo(ctx, 30, h * 0.55, w - 60, 1.3);
+
+        dibujarPisoMadera(ctx, w, h, h * 0.55);
+
+        // Pérgola Sol y Sombra Marrón Bajo
+        ctx.fillStyle = '#795548';
+        ctx.fillRect(80, 65, 28, h * 0.72);
+        ctx.fillRect(650, 65, 28, h * 0.72);
+        ctx.fillRect(55, 55, 650, 30);
+        for (let x = 90; x < 670; x += 46) {
+          ctx.fillRect(x, 85, 18, 38);
+        }
+
+        // Sofá Seccional Lounge Azulino
+        ctx.fillStyle = '#00838F';
+        ctx.fillRect(135, h * 0.54, 460, 140);
+        ctx.fillStyle = '#00B8A9';
+        ctx.fillRect(146, h * 0.60, 438, 62);
+
+        // Estación Parrilla BBQ derecha
+        ctx.fillStyle = '#5D4037';
+        ctx.fillRect(890, h * 0.52, 460, 175);
+        ctx.fillStyle = '#CFD8DC';
+        ctx.fillRect(1100, h * 0.44, 170, 90);
+
+      } else if (id === 'fachada') {
+        dibujarCieloYSol(ctx, w, h, 0, 0, w, h * 0.82, 0.78);
+
+        // Avenida Jr. Pumacahua y veredas
+        ctx.fillStyle = '#546E7A';
+        ctx.fillRect(0, h * 0.82, w, h * 0.18);
+        ctx.fillStyle = '#EDE0D4';
+        ctx.fillRect(0, h * 0.79, w, 28);
+
+        // Torre de 8 pisos Pumacahua 1616
+        const bx = 485, bw = 470, by = 68, bh = h * 0.72;
+        ctx.fillStyle = '#EADBC8';
+        ctx.fillRect(bx, by, bw, bh);
+
+        // CORONACIÓN AZOTEA CON PISCINA AZULINO Y PÉRGOLA MARRÓN BAJO
+        ctx.fillStyle = '#00B8A9';
+        ctx.fillRect(bx + 18, by - 18, 210, 18); // Vaso elevado piscina azulino
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(bx + 18, by - 18, 210, 18);
+        ctx.fillStyle = '#795548';
+        ctx.fillRect(bx + 245, by - 26, 200, 26); // Pérgola madera marrón bajo
+
+        // 8 niveles con celosías Marrón Bajo y balcones Azulino
+        const pisos = 7;
+        const pisoH = (bh - 85) / pisos;
+        for (let p = 0; p < pisos; p++) {
+          const py = by + 18 + p * pisoH;
+          ctx.fillStyle = '#8D6E63';
+          ctx.fillRect(bx + 252, py, 196, pisoH - 10);
+          ctx.fillStyle = '#00838F';
+          ctx.fillRect(bx + 22, py + pisoH * 0.45, 214, pisoH * 0.48);
+          ctx.fillStyle = '#B2EBF2';
+          ctx.fillRect(bx + 28, py + 4, 202, pisoH * 0.42);
+        }
+
+        // Lobby doble altura primer nivel
+        ctx.fillStyle = '#3E2723';
+        ctx.fillRect(bx + 16, by + bh - 82, bw - 32, 82);
+        ctx.fillStyle = '#FFE082';
+        ctx.fillRect(bx + 32, by + bh - 72, bw - 64, 64);
+
+        dibujarArbolesFondo(ctx, 40, h * 0.82, 415, 1.4);
+        dibujarArbolesFondo(ctx, 990, h * 0.82, 415, 1.4);
+
+      } else if (id === 'aerea') {
+        dibujarCieloYSol(ctx, w, h, 0, 0, w, h * 0.40, 0.75);
+        ctx.fillStyle = '#90A4AE';
+        ctx.fillRect(0, h * 0.40, w, h * 0.60);
+        ctx.fillStyle = '#66BB6A';
+        ctx.fillRect(45, h * 0.44, 385, 195);
+        ctx.fillRect(1000, h * 0.45, 395, 205);
+        dibujarArbolesFondo(ctx, 65, h * 0.66, 350, 1.0);
+        dibujarArbolesFondo(ctx, 1020, h * 0.68, 360, 1.05);
+
+        ctx.fillStyle = '#546E7A';
+        ctx.fillRect(0, h * 0.72, w, 52);
+        ctx.fillRect(445, h * 0.40, 48, h * 0.60);
+
+        // Torre Pumacahua 1616 vista aérea 3/4 con Piscina en la cubierta
+        const bx = 520, bw = 395, by = 145, bh = 470;
+        ctx.fillStyle = '#EADBC8';
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.fillStyle = '#C8B098';
+        ctx.beginPath();
+        ctx.moveTo(bx + bw, by); ctx.lineTo(bx + bw + 85, by + 38);
+        ctx.lineTo(bx + bw + 85, by + bh + 22); ctx.lineTo(bx + bw, by + bh);
+        ctx.closePath(); ctx.fill();
+
+        for (let p = 0; p < 7; p++) {
+          const py = by + 32 + p * 58;
+          ctx.fillStyle = '#8D6E63';
+          ctx.fillRect(bx + 208, py, 162, 46);
+          ctx.fillStyle = '#00838F';
+          ctx.fillRect(bx + 22, py + 20, 168, 26);
+          ctx.fillStyle = '#B2EBF2';
+          ctx.fillRect(bx + 26, py + 2, 160, 18);
+        }
+
+        // CUBIERTA SUPERIOR CON PISCINA AZULINO + DECK MARRÓN BAJO
+        const roofPoolPts = [
+          [bx + 24, by - 14],
+          [bx + 220, by - 14],
+          [bx + 245, by + 22],
+          [bx + 18, by + 22]
+        ];
+        dibujarAguaPiscinaRealista(ctx, roofPoolPts, bx + 120);
+        ctx.fillStyle = '#795548';
+        ctx.fillRect(bx + 245, by - 10, 155, 30);
+
+      } else if (id === 'lobby') {
+        ctx.fillStyle = '#F5EBE0';
+        ctx.fillRect(0, h * 0.65, w, h * 0.35);
+        ctx.fillStyle = '#A17A5E';
+        ctx.fillRect(0, 0, w, h * 0.65);
+
+        dibujarCieloYSol(ctx, w, h, 390, 50, 730, h * 0.65, 0.6);
+        dibujarArbolesFondo(ctx, 405, h * 0.65, 315, 1.0);
+        ctx.strokeStyle = '#4E342E';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(390, 50, 340, h * 0.65 - 50);
+
+        // Counter de Recepción con franja Azulino iluminada
+        ctx.fillStyle = '#3E2723';
+        ctx.fillRect(855, h * 0.52, 425, 145);
+        ctx.fillStyle = '#00B8A9';
+        ctx.fillRect(882, h * 0.56, 370, 50);
+
+        // Sala de espera izquierda
+        ctx.fillStyle = '#EADBC8';
+        ctx.fillRect(125, h * 0.57, 215, 106);
+        ctx.fillStyle = '#00838F';
+        ctx.fillRect(158, h * 0.58, 62, 45);
+        dibujarPlantaInterior(ctx, 82, h * 0.68, 1.3);
+      }
+
+      // Sello arquitectónico discreto
+      ctx.fillStyle = 'rgba(62, 39, 35, 0.76)';
+      ctx.fillRect(24, h - 46, 365, 28);
+      ctx.fillStyle = '#FFF8F0';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(`PUMACAHUA 1616 • ${AMBIENTES[id].titulo}`, 36, h - 27);
+
+      const dataUrl = c.toDataURL('image/jpeg', 0.92);
+      const fallbackImg = new Image();
+      fallbackImg.src = dataUrl;
+      AMBIENTES[id].dataUrl = dataUrl;
+      imagenesCargadas[id] = fallbackImg;
+
+      // Cargar fotografía arquitectónica real en alta resolución con CORS habilitado para 360° y VR
+      if (AMBIENTES[id].fotoRealUrl) {
+        const realImg = new Image();
+        realImg.crossOrigin = 'anonymous';
+        realImg.onload = function() {
+          AMBIENTES[id].dataUrl = AMBIENTES[id].fotoRealUrl;
+          imagenesCargadas[id] = realImg;
+
+          const galImg = document.getElementById('gal-img-' + id);
+          if (galImg) galImg.src = AMBIENTES[id].fotoRealUrl;
+
+          if (id === 'piscina') {
+            const heroImg = document.getElementById('hero-fachada-img');
+            if (heroImg) heroImg.src = AMBIENTES[id].fotoRealUrl;
+          }
+
+          if (id === estado.ambienteId) {
+            const hdImg = document.getElementById('hd-render-img');
+            if (hdImg) hdImg.src = AMBIENTES[id].fotoRealUrl;
+          }
+        };
+        realImg.onerror = function() {
+          // Si no hay red, mantiene el render arquitectónico local sin errores
+          AMBIENTES[id].dataUrl = dataUrl;
+          imagenesCargadas[id] = fallbackImg;
+        };
+        realImg.src = AMBIENTES[id].fotoRealUrl;
+      }
+    }
+
+    function generarTodosLosRenders() {
+      Object.keys(AMBIENTES).forEach(id => generarRenderAmbiente(id));
+      const heroImg = document.getElementById('hero-fachada-img');
+      if (heroImg && AMBIENTES.piscina.dataUrl) {
+        heroImg.src = AMBIENTES.piscina.dataUrl;
+      }
+    }
+
+    // =========================================================================
+    // 3. ESTADO GLOBAL DEL VISOR INTERACTIVO
+    // =========================================================================
+    let estado = {
+      modo: '360',
+      ambienteId: 'sala',
+      iluminacion: 'sol',
+      vistaHD: false,
+      autoRotate: true,
+      yaw: 0.25,
+      pitch: 0.03,
+      zoom: 1.0,
+      arrastrando: false,
+      ultimoX: 0,
+      ultimoY: 0,
+      velX: 0,
+      velY: 0,
+      horaSolar: 10.5,
+      avanceObra: 62,
+      camaraPeaton3D: false,
+      modeloTorre3D: false,
+      vrActivo: false,
+      giroscopioVR: true,
+      destinoTarjeta: null
+    };
+
+    const COORDENADAS_RADAR = {
+      balcon: { x: 34, y: 18 },
+      sala: { x: 34, y: 47 },
+      cocina: { x: 34, y: 84 },
+      dorm: { x: 84, y: 34 },
+      bano: { x: 84, y: 79 },
+      piscina: { x: 84, y: 79 },
+      rooftop: { x: 60, y: 55 },
+      fachada: { x: 60, y: 55 },
+      aerea: { x: 60, y: 55 },
+      lobby: { x: 60, y: 55 }
+    };
+
+    // =========================================================================
+    // 4. INICIALIZACIÓN DE GALERÍA Y CONTROLES VR
+    // =========================================================================
+    function renderizarGaleria() {
+      const grid = document.getElementById('gallery-grid');
+      const vrBar = document.getElementById('vr-bottom-bar');
+      grid.innerHTML = '';
+      vrBar.innerHTML = '';
+
+      Object.values(AMBIENTES).forEach(amb => {
+        const card = document.createElement('div');
+        card.className = 'gallery-card';
+        card.innerHTML = `
+          <div class="gallery-img-box" onclick="abrirLightbox('${amb.id}')">
+            <img id="gal-img-${amb.id}" src="${amb.dataUrl}" alt="${amb.titulo}">
+            <span class="gallery-category">${amb.categoria}</span>
+          </div>
+          <div class="gallery-body">
+            <div>
+              <h3>${amb.emoji} ${amb.nombre}</h3>
+              <p>${amb.descripcion}</p>
+            </div>
+            <button class="btn-gallery-360" onclick="activarAmbienteYModo('${amb.id}', '360')">
+              🔄 Explorar en 360° / VR
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const vrChip = document.createElement('button');
+        vrChip.className = 'vr-room-chip' + (amb.id === estado.ambienteId ? ' active' : '');
+        vrChip.id = 'vr-chip-' + amb.id;
+        vrChip.textContent = `${amb.emoji} ${amb.nombre}`;
+        vrChip.onclick = () => seleccionarAmbiente(amb.id);
+        vrBar.appendChild(vrChip);
+      });
+    }
+
+    function cambiarIluminacion(tipo) {
+      estado.iluminacion = tipo;
+      ['sol', 'tarde', 'noche'].forEach(t => {
+        const btn = document.getElementById('btn-light-' + t);
+        if (btn) btn.classList.toggle('active', t === tipo);
+      });
+      const etiquetas = {
+        sol: '☀️ Iluminación: Día de Sol Natural (10:30 AM)',
+        tarde: '🌅 Iluminación: Atardecer Cálido en Jesús María',
+        noche: '🌙 Iluminación: Escena Nocturna con Luces LED'
+      };
+      mostrarToast(etiquetas[tipo]);
+    }
+
+    // =========================================================================
+    // 5. CONTROL DE MODOS (360° / 3D / 4D / VR) Y AMBIENTES
+    // =========================================================================
+    function cambiarModo(nuevoModo) {
+      estado.modo = nuevoModo;
+      cerrarTarjetaFlotante();
+
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      const tab = document.getElementById('tab-' + nuevoModo);
+      if (tab) tab.classList.add('active');
+
+      const panel4d = document.getElementById('panel-4d');
+      const btnCam3d = document.getElementById('btn-cam-3d');
+      const btnModel3d = document.getElementById('btn-model-3d');
+      const btnView360 = document.getElementById('btn-view-360');
+      const btnViewHd = document.getElementById('btn-view-hd');
+
+      if (nuevoModo === '4d') {
+        panel4d.classList.add('active');
+        btnCam3d.style.display = 'inline-block';
+        btnModel3d.style.display = 'inline-block';
+        alternarVistaHD(false);
+        estado.pitch = 0.50;
+      } else if (nuevoModo === '3d') {
+        panel4d.classList.remove('active');
+        btnCam3d.style.display = 'inline-block';
+        btnModel3d.style.display = 'inline-block';
+        alternarVistaHD(false);
+        estado.pitch = 0.52;
+      } else {
+        panel4d.classList.remove('active');
+        btnCam3d.style.display = 'none';
+        btnModel3d.style.display = 'none';
+        estado.pitch = 0.03;
+      }
+
+      btnView360.style.display = (nuevoModo === '360') ? 'inline-block' : 'none';
+      btnViewHd.style.display = (nuevoModo === '360') ? 'inline-block' : 'none';
+
+      actualizarHotspots();
+    }
+
+    function seleccionarAmbiente(id) {
+      if (!AMBIENTES[id]) return;
+      estado.ambienteId = id;
+      const amb = AMBIENTES[id];
+      cerrarTarjetaFlotante();
+
+      document.querySelectorAll('.env-btn').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('env-' + id);
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.vr-room-chip').forEach(b => b.classList.remove('active'));
+      const vrChip = document.getElementById('vr-chip-' + id);
+      if (vrChip) vrChip.classList.add('active');
+
+      document.getElementById('vr-room-badge').textContent = `🥽 VR ESTEREOSCÓPICO • ${amb.titulo}`;
+      document.getElementById('desc-title').textContent = `${amb.emoji} ${amb.titulo}`;
+      document.getElementById('desc-text').textContent = amb.descripcion;
+      document.getElementById('hd-render-img').src = amb.dataUrl;
+
+      if (['piscina', 'rooftop', 'fachada', 'aerea', 'lobby'].includes(id)) {
+        estado.modeloTorre3D = true;
+      } else {
+        estado.modeloTorre3D = false;
+      }
+      actualizarBotonModelo3D();
+
+      const chipsDiv = document.getElementById('desc-chips');
+      chipsDiv.innerHTML = amb.chips.map(c => `<span class="chip">${c}</span>`).join('');
+
+      actualizarHotspots();
+    }
+
+    function activarAmbienteYModo(id, modo) {
+      seleccionarAmbiente(id);
+      cambiarModo(modo);
+      document.getElementById('explorador').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function alternarVistaHD(esHD) {
+      estado.vistaHD = esHD;
+      const canvas = document.getElementById('main-canvas');
+      const img = document.getElementById('hd-render-img');
+      const b360 = document.getElementById('btn-view-360');
+      const bHd = document.getElementById('btn-view-hd');
+
+      if (esHD && estado.modo === '360') {
+        canvas.style.display = 'none';
+        img.style.display = 'block';
+        bHd.classList.add('active');
+        b360.classList.remove('active');
+      } else {
+        canvas.style.display = 'block';
+        img.style.display = 'none';
+        b360.classList.add('active');
+        bHd.classList.remove('active');
+      }
+      actualizarHotspots();
+    }
+
+    function toggleAutoRotate() {
+      estado.autoRotate = !estado.autoRotate;
+      document.getElementById('btn-autorotate').classList.toggle('active', estado.autoRotate);
+    }
+
+    function ajustarZoom(delta) {
+      estado.zoom = Math.max(0.75, Math.min(2.2, estado.zoom + delta));
+    }
+
+    function alternarCamara3D() {
+      estado.camaraPeaton3D = !estado.camaraPeaton3D;
+      const btn = document.getElementById('btn-cam-3d');
+      btn.textContent = estado.camaraPeaton3D ? '🛰️ Vista Aérea' : '👁️ Vista Peatón';
+      estado.pitch = estado.camaraPeaton3D ? 0.18 : 0.52;
+      estado.zoom = estado.camaraPeaton3D ? 1.35 : 1.0;
+    }
+
+    function alternarModelo3D() {
+      estado.modeloTorre3D = !estado.modeloTorre3D;
+      actualizarBotonModelo3D();
+    }
+
+    function actualizarBotonModelo3D() {
+      const btn = document.getElementById('btn-model-3d');
+      if (btn) {
+        btn.textContent = estado.modeloTorre3D ? '🏠 Ver Depto 302 (3D)' : '🏊 Ver Torre + Piscina 3D';
+      }
+    }
+
+    function cargarRenderPropio(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      const keys = Object.keys(AMBIENTES);
+      const startIndex = keys.indexOf(estado.ambienteId);
+
+      files.forEach((file, idx) => {
+        const targetId = keys[(startIndex + idx) % keys.length];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            AMBIENTES[targetId].dataUrl = e.target.result;
+            imagenesCargadas[targetId] = img;
+            const galImg = document.getElementById('gal-img-' + targetId);
+            if (galImg) galImg.src = e.target.result;
+            if (targetId === 'piscina') {
+              document.getElementById('hero-fachada-img').src = e.target.result;
+            }
+            if (targetId === estado.ambienteId) {
+              document.getElementById('hd-render-img').src = e.target.result;
+            }
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      mostrarToast(`✅ ${files.length} render(s) D5 cargado(s) en el visor 360° y VR`);
+    }
+
+    // =========================================================================
+    // 6. HOTSPOTS INTERACTIVOS Y TARJETA FLOTANTE
+    // =========================================================================
+    function actualizarHotspots() {
+      const layer = document.getElementById('hotspot-layer');
+      layer.innerHTML = '';
+      if (estado.modo !== '360') return;
+
+      const amb = AMBIENTES[estado.ambienteId];
+      amb.hotspots.forEach(hs => {
+        const pin = document.createElement('button');
+        pin.className = 'hotspot-pin';
+        pin.style.left = (hs.x * 100) + '%';
+        pin.style.top = (hs.y * 100) + '%';
+        pin.innerHTML = `<span>✦</span> ${hs.titulo}`;
+        pin.onclick = (e) => {
+          e.stopPropagation();
+          abrirTarjetaFlotante(hs.titulo, hs.desc, hs.destino, hs.labelDestino);
+        };
+        layer.appendChild(pin);
+      });
+    }
+
+    function abrirTarjetaFlotante(titulo, desc, destino, labelDestino) {
+      const card = document.getElementById('floating-info-card');
+      document.getElementById('fic-title').textContent = titulo;
+      document.getElementById('fic-desc').textContent = desc;
+      const btn = document.getElementById('fic-action-btn');
+
+      if (destino && AMBIENTES[destino]) {
+        estado.destinoTarjeta = destino;
+        btn.style.display = 'inline-block';
+        btn.textContent = labelDestino || `Ir a ${AMBIENTES[destino].nombre} →`;
+      } else {
+        estado.destinoTarjeta = null;
+        btn.style.display = 'none';
+      }
+      card.classList.add('visible');
+    }
+
+    function cerrarTarjetaFlotante() {
+      document.getElementById('floating-info-card').classList.remove('visible');
+    }
+
+    function accionTarjetaFlotante() {
+      if (estado.destinoTarjeta) seleccionarAmbiente(estado.destinoTarjeta);
+    }
+
+    // =========================================================================
+    // 7. SIMULACIÓN 4D (SOL EN VIVO + LÍNEA DE TIEMPO DE CONSTRUCCIÓN)
+    // =========================================================================
+    function actualizarSimulacion4D() {
+      const hora = parseFloat(document.getElementById('solar-slider').value);
+      const obra = parseInt(document.getElementById('obra-slider').value, 10);
+      estado.horaSolar = hora;
+      estado.avanceObra = obra;
+
+      const hEntera = Math.floor(hora);
+      const mins = Math.round((hora - hEntera) * 60);
+      const ampm = hEntera >= 12 ? 'PM' : 'AM';
+      const h12 = hEntera > 12 ? hEntera - 12 : hEntera;
+      const minStr = mins === 0 ? '00' : (mins < 10 ? '0' + mins : mins);
+
+      const factorSol = Math.sin(((hora - 6.0) / 13.0) * Math.PI);
+      const lux = Math.max(190, Math.round(1180 * Math.max(0.15, factorSol)));
+      document.getElementById('solar-time-label').textContent = `${h12}:${minStr} ${ampm} • ${lux} Lux`;
+
+      let etapa = 'Cimentación';
+      if (obra >= 95) etapa = 'Entrega Jul 2027 (Piscina Lista)';
+      else if (obra >= 62) etapa = 'Estado Actual (Arq. 62%)';
+      else if (obra >= 28) etapa = 'Casco Estructural';
+      document.getElementById('obra-4d-label').textContent = `${obra}% • ${etapa}`;
+    }
+
+    // =========================================================================
+    // 8. MOTOR DE RENDERIZADO CANVAS (PANORÁMICA 360° + MAQUETA 3D + VR)
+    // =========================================================================
+    const mainCanvas = document.getElementById('main-canvas');
+    const mainCtx = mainCanvas.getContext('2d');
+    const vrCanvas = document.getElementById('vr-canvas');
+    const vrCtx = vrCanvas.getContext('2d');
+
+    function redimensionarCanvases() {
+      const wrapper = document.getElementById('viewport-wrapper');
+      if (wrapper) {
+        mainCanvas.width = wrapper.clientWidth * Math.min(window.devicePixelRatio || 1, 2);
+        mainCanvas.height = wrapper.clientHeight * Math.min(window.devicePixelRatio || 1, 2);
+      }
+      if (estado.vrActivo) {
+        vrCanvas.width = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
+        vrCanvas.height = window.innerHeight * Math.min(window.devicePixelRatio || 1, 2);
+      }
+    }
+
+    function dibujarPanoramica360(ctx, xOffset, width, height, eyeShift = 0) {
+      const img = imagenesCargadas[estado.ambienteId];
+      ctx.fillStyle = '#2C1E1A';
+      ctx.fillRect(xOffset, 0, width, height);
+
+      if (!img) return;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(xOffset, 0, width, height);
+      ctx.clip();
+
+      const scaleH = height * (1.28 * estado.zoom);
+      const tileW = (img.width / img.height) * scaleH;
+      const totalShift = ((estado.yaw + eyeShift) * tileW * 0.45) % (tileW * 2);
+      const verticalOffset = (height - scaleH) * 0.5 + (estado.pitch * height * 0.42);
+      const clampedY = Math.max(height - scaleH, Math.min(0, verticalOffset));
+
+      const startTile = Math.floor((-totalShift - tileW) / tileW);
+      const endTile = Math.ceil((width - totalShift + tileW) / tileW);
+
+      for (let i = startTile; i <= endTile; i++) {
+        const drawX = xOffset + totalShift + i * tileW;
+        const mirrored = Math.abs(i) % 2 === 1;
+
+        ctx.save();
+        if (mirrored) {
+          ctx.translate(drawX + tileW, clampedY);
+          ctx.scale(-1, 1);
+          ctx.drawImage(img, 0, 0, tileW + 1, scaleH);
+        } else {
+          ctx.drawImage(img, drawX, clampedY, tileW + 1, scaleH);
+        }
+        ctx.restore();
+      }
+
+      const grad = ctx.createRadialGradient(
+        xOffset + width / 2, height / 2, width * 0.25,
+        xOffset + width / 2, height / 2, width * 0.65
+      );
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, 'rgba(30,20,18,0.28)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(xOffset, 0, width, height);
+
+      if (estado.iluminacion === 'tarde') {
+        ctx.fillStyle = 'rgba(255, 138, 0, 0.22)';
+        ctx.fillRect(xOffset, 0, width, height);
+      } else if (estado.iluminacion === 'noche') {
+        ctx.fillStyle = 'rgba(13, 27, 42, 0.48)';
+        ctx.fillRect(xOffset, 0, width, height);
+      }
+      ctx.restore();
+    }
+
+    function proyectar3D(x, y, z, w, h, yaw, pitch, zoom) {
+      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      const rx = x * cosY - z * sinY;
+      const rz = x * sinY + z * cosY;
+
+      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+      const ry = y * cosP - rz * sinP;
+      const rz2 = y * sinP + rz * cosP;
+
+      const dist = 12.0 / zoom;
+      const fov = Math.min(w, h) * 0.96;
+      const factor = fov / (dist + rz2);
+
+      return {
+        x: w / 2 + rx * factor,
+        y: h * 0.58 - ry * factor,
+        depth: rz2
+      };
+    }
+
+    function dibujarCaja3D(ctx, cx, cy, cz, sx, sy, sz, cTop, cLeft, cRight, w, h, yaw, pitch, zoom) {
+      const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+      const pts = [
+        proyectar3D(cx - hx, cy - hy, cz - hz, w, h, yaw, pitch, zoom),
+        proyectar3D(cx + hx, cy - hy, cz - hz, w, h, yaw, pitch, zoom),
+        proyectar3D(cx + hx, cy - hy, cz + hz, w, h, yaw, pitch, zoom),
+        proyectar3D(cx - hx, cy - hy, cz + hz, w, h, yaw, pitch, zoom),
+        proyectar3D(cx - hx, cy + hy, cz - hz, w, h, yaw, pitch, zoom),
+        proyectar3D(cx + hx, cy + hy, cz - hz, w, h, yaw, pitch, zoom),
+        proyectar3D(cx + hx, cy + hy, cz + hz, w, h, yaw, pitch, zoom),
+        proyectar3D(cx - hx, cy + hy, cz + hz, w, h, yaw, pitch, zoom)
+      ];
+
+      const caras = [
+        { idx: [4, 5, 6, 7], color: cTop },
+        { idx: [3, 2, 6, 7], color: cLeft },
+        { idx: [1, 2, 6, 5], color: cRight },
+        { idx: [0, 3, 7, 4], color: cLeft },
+        { idx: [0, 1, 5, 4], color: cRight }
+      ];
+
+      caras.sort((a, b) => {
+        const da = a.idx.reduce((acc, i) => acc + pts[i].depth, 0) / 4;
+        const db = b.idx.reduce((acc, i) => acc + pts[i].depth, 0) / 4;
+        return db - da;
+      });
+
+      caras.forEach(cara => {
+        ctx.beginPath();
+        ctx.moveTo(pts[cara.idx[0]].x, pts[cara.idx[0]].y);
+        for (let i = 1; i < 4; i++) ctx.lineTo(pts[cara.idx[i]].x, pts[cara.idx[i]].y);
+        ctx.closePath();
+        ctx.fillStyle = cara.color;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(62, 39, 35, 0.25)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+    }
+
+    function dibujarMaqueta3D(ctx, w, h) {
+      const hora = estado.modo === '4d' ? estado.horaSolar : 10.5;
+      const factorDia = Math.max(0.25, Math.sin(((hora - 6.0) / 13.0) * Math.PI));
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+      if (hora > 16.5 || hora < 7.5) {
+        skyGrad.addColorStop(0, '#FFB74D');
+        skyGrad.addColorStop(1, '#EDE0D4');
+      } else {
+        skyGrad.addColorStop(0, '#B2EBF2');
+        skyGrad.addColorStop(0.55, '#FFF8F0');
+        skyGrad.addColorStop(1, '#D7C4B0');
+      }
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Sol 4D orbitando
+      const solAngulo = ((hora - 6.5) / 12.0) * Math.PI;
+      const solX = w * 0.5 - Math.cos(solAngulo) * (w * 0.36);
+      const solY = h * 0.34 - Math.sin(solAngulo) * (h * 0.24);
+      ctx.beginPath();
+      ctx.arc(solX, solY, 22, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFD54F';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(solX, solY, 38, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 224, 130, 0.38)';
+      ctx.fill();
+
+      const obra = estado.modo === '4d' ? estado.avanceObra : 100;
+      const yaw = estado.yaw;
+      const pitch = estado.pitch;
+      const zoom = estado.zoom;
+
+      // Base Terreno Jr. Pumacahua
+      dibujarCaja3D(ctx, 0, -0.25, 0, 9.5, 0.3, 9.5, '#D7C4B0', '#BCAAA4', '#A1887F', w, h, yaw, pitch, zoom);
+
+      if (estado.modeloTorre3D) {
+        // MODO TORRE 8 PISOS + PISCINA PANORÁMICA EN AZOTEA
+        const nivelesTotales = Math.max(1, Math.ceil((obra / 100) * 8));
+        dibujarCaja3D(ctx, 0, 0.4, 0, 3.6, 0.8, 3.2, '#EADBC8', '#5D4037', '#3E2723', w, h, yaw, pitch, zoom);
+
+        for (let p = 1; p < nivelesTotales; p++) {
+          const py = 0.8 + (p - 0.5) * 0.50;
+          dibujarCaja3D(ctx, 0, py, 0, 3.5, 0.46, 3.1, '#FFF8F0', '#EADBC8', '#D7C4B0', w, h, yaw, pitch, zoom);
+          if (obra >= 45) {
+            dibujarCaja3D(ctx, 0.9, py, 1.58, 1.4, 0.44, 0.12, '#8D6E63', '#6D4C41', '#5D4037', w, h, yaw, pitch, zoom);
+            dibujarCaja3D(ctx, -0.8, py - 0.05, 1.72, 1.5, 0.30, 0.35, 'rgba(0,184,169,0.75)', '#00838F', '#00695C', w, h, yaw, pitch, zoom);
+          }
+        }
+
+        if (obra >= 80) {
+          // Azotea con Deck Marrón Bajo, Pérgola y PISCINA AZULINO
+          const topY = 0.8 + (nivelesTotales - 1) * 0.50 + 0.24;
+          // Deck madera Marrón Bajo
+          dibujarCaja3D(ctx, 0, topY, 0, 3.55, 0.10, 3.15, '#A17A5E', '#6D4C41', '#5D4037', w, h, yaw, pitch, zoom);
+          // Vaso y Agua Cristalina de la Piscina en la Azotea (Izquierda/Frente)
+          dibujarCaja3D(ctx, -0.75, topY + 0.12, 0.15, 1.65, 0.22, 2.15, '#4DD0E1', '#00838F', '#006064', w, h, yaw, pitch, zoom);
+          // Pérgola madera Marrón Bajo + Lounge Azulino (Derecha)
+          dibujarCaja3D(ctx, 0.95, topY + 0.38, -0.2, 1.35, 0.08, 1.85, '#8D6E63', '#5D4037', '#3E2723', w, h, yaw, pitch, zoom);
+          dibujarCaja3D(ctx, 0.95, topY + 0.16, 0.5, 1.1, 0.18, 0.7, '#00B8A9', '#00838F', '#00695C', w, h, yaw, pitch, zoom);
+
+          // Etiqueta flotante 3D de Piscina en Azotea
+          const pPool = proyectar3D(-0.75, topY + 0.55, 0.15, w, h, yaw, pitch, zoom);
+          ctx.fillStyle = '#00838F';
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(pPool.x - 62, pPool.y - 14, 124, 24, 12);
+          else ctx.rect(pPool.x - 62, pPool.y - 14, 124, 24);
+          ctx.fill();
+          ctx.strokeStyle = '#FFE082';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('🏊 Piscina en Azotea', pPool.x, pPool.y + 2);
+        }
+      } else {
+        // MODO DEPARTAMENTO 302 EN CORTE 3D (68 m²)
+        dibujarCaja3D(ctx, 0, 0.0, 0, 6.4, 0.2, 6.4, '#C8B098', '#8D6E63', '#6D4C41', w, h, yaw, pitch, zoom);
+
+        if (obra >= 15) {
+          const cols = [[-3, -3], [0, -3], [3, -3], [-3, 0], [0, 0], [3, 0], [-3, 2.2], [0, 2.2], [3, 2.2]];
+          cols.forEach(([cx, cz]) => {
+            dibujarCaja3D(ctx, cx, 0.85, cz, 0.28, 1.5, 0.28, '#FFF8F0', '#D7C4B0', '#BCAAA4', w, h, yaw, pitch, zoom);
+          });
+        }
+
+        if (obra >= 35) {
+          dibujarCaja3D(ctx, 0, 0.8, -3.05, 6.2, 1.4, 0.18, '#FFF8F0', '#EADBC8', '#D7C4B0', w, h, yaw, pitch, zoom);
+          dibujarCaja3D(ctx, -3.05, 0.8, -0.4, 0.18, 1.4, 5.2, '#FFF8F0', '#D7C4B0', '#BCAAA4', w, h, yaw, pitch, zoom);
+          dibujarCaja3D(ctx, 3.05, 0.8, -0.4, 0.18, 1.4, 5.2, '#FFF8F0', '#D7C4B0', '#BCAAA4', w, h, yaw, pitch, zoom);
+          dibujarCaja3D(ctx, 0.1, 0.7, -0.5, 0.16, 1.2, 4.8, '#FFF8F0', '#EADBC8', '#D7C4B0', w, h, yaw, pitch, zoom);
+        }
+
+        if (obra >= 60) {
+          dibujarCaja3D(ctx, -1.5, 0.14, 0.0, 2.9, 0.08, 4.4, '#C8A98E', '#8D6E63', '#6D4C41', w, h, yaw, pitch, zoom);
+          dibujarCaja3D(ctx, -2.1, 0.38, 1.1, 1.3, 0.42, 0.65, '#8D6E63', '#6D4C41', '#5D4037', w, h, yaw, pitch, zoom);
+          dibujarCaja3D(ctx, -1.5, 0.32, 1.1, 0.45, 0.3, 0.45, '#00B8A9', '#00838F', '#00695C', w, h, yaw, pitch, zoom);
+          dibujarCaja3D(ctx, -1.5, 0.55, -2.5, 2.4, 0.75, 0.55, '#8D6E63', '#5D4037', '#6D4C41', w, h, yaw, pitch, zoom);
+          dibujarCaja3D(ctx, -1.4, 0.52, -1.3, 1.8, 0.7, 0.45, '#00B8A9', '#00838F', '#00695C', w, h, yaw, pitch, zoom);
+          dibujarCaja3D(ctx, 1.6, 0.35, -1.4, 1.5, 0.38, 1.7, '#FFF8F0', '#00838F', '#00695C', w, h, yaw, pitch, zoom);
+          dibujarCaja3D(ctx, 1.6, 0.62, -2.25, 1.6, 0.65, 0.16, '#00838F', '#00695C', '#004D40', w, h, yaw, pitch, zoom);
+          dibujarCaja3D(ctx, 1.6, 0.45, 1.2, 1.4, 0.65, 1.3, '#E0F2F1', '#00B8A9', '#00838F', w, h, yaw, pitch, zoom);
+          dibujarCaja3D(ctx, -1.5, 0.14, 2.65, 3.0, 0.1, 0.9, '#A1887F', '#6D4C41', '#5D4037', w, h, yaw, pitch, zoom);
+          dibujarCaja3D(ctx, -1.5, 0.52, 3.08, 3.0, 0.68, 0.08, 'rgba(0,184,169,0.55)', 'rgba(0,131,143,0.65)', 'rgba(0,184,169,0.55)', w, h, yaw, pitch, zoom);
+        }
+
+        const etiquetas3D = [
+          { id: 'sala', label: '🛋️ Sala', pos: [-1.6, 0.95, 1.1] },
+          { id: 'cocina', label: '🍳 Cocina', pos: [-1.5, 1.05, -1.8] },
+          { id: 'dorm', label: '🛏️ Dormitorio', pos: [1.6, 1.0, -1.4] },
+          { id: 'bano', label: '🚿 Baño', pos: [1.6, 0.95, 1.2] },
+          { id: 'balcon', label: '🌇 Balcón', pos: [-1.5, 0.85, 2.7] }
+        ];
+
+        etiquetas3D.forEach(et => {
+          const p = proyectar3D(et.pos[0], et.pos[1], et.pos[2], w, h, yaw, pitch, zoom);
+          const activo = estado.ambienteId === et.id;
+          ctx.fillStyle = activo ? '#00838F' : 'rgba(62, 39, 35, 0.85)';
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(p.x - 42, p.y - 14, 84, 24, 12);
+          else ctx.rect(p.x - 42, p.y - 14, 84, 24);
+          ctx.fill();
+          ctx.strokeStyle = activo ? '#FFE082' : '#FFFFFF';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(et.label, p.x, p.y + 2);
+        });
+      }
+
+      // Árboles de Jr. Pumacahua
+      [[-2.7, 3.9], [0.2, 3.9], [2.8, 3.9]].forEach(([ax, az]) => {
+        dibujarCaja3D(ctx, ax, 0.45, az, 0.18, 0.8, 0.18, '#5D4037', '#3E2723', '#4E342E', w, h, yaw, pitch, zoom);
+        dibujarCaja3D(ctx, ax, 1.15, az, 0.85, 0.75, 0.85, '#66BB6A', '#43A047', '#2E7D32', w, h, yaw, pitch, zoom);
+      });
+
+      if (estado.modo === '4d' && factorDia < 0.7) {
+        ctx.fillStyle = `rgba(30, 20, 40, ${(0.7 - factorDia) * 0.45})`;
+        ctx.fillRect(0, 0, w, h);
+      }
+    }
+
+    function loopAnimacion() {
+      if (!estado.arrastrando) {
+        if (Math.abs(estado.velX) > 0.0001 || Math.abs(estado.velY) > 0.0001) {
+          estado.yaw += estado.velX;
+          estado.pitch = Math.max(-0.65, Math.min(0.85, estado.pitch + estado.velY));
+          estado.velX *= 0.92;
+          estado.velY *= 0.92;
+        } else if (estado.autoRotate && !estado.vistaHD) {
+          estado.yaw += 0.0018;
+        }
+      }
+
+      const grados = (((Math.round((estado.yaw * 180) / Math.PI)) % 360) + 360) % 360;
+      const amb = AMBIENTES[estado.ambienteId];
+      const hudLabel = document.getElementById('hud-room-label');
+      if (hudLabel && amb) {
+        hudLabel.textContent = `${amb.emoji} ${amb.titulo} • 🧭 ${grados}°`;
+      }
+
+      const radarCone = document.getElementById('radar-cone-group');
+      const minimap = document.getElementById('minimap-radar');
+      if (minimap) {
+        minimap.style.display = (estado.modo === '360') ? 'flex' : 'none';
+      }
+      if (radarCone) {
+        const pt = COORDENADAS_RADAR[estado.ambienteId] || { x: 34, y: 47 };
+        radarCone.setAttribute('transform', `translate(${pt.x}, ${pt.y}) rotate(${grados})`);
+      }
+
+      if (!estado.vistaHD || estado.modo !== '360') {
+        const w = mainCanvas.width;
+        const h = mainCanvas.height;
+        if (w > 0 && h > 0) {
+          if (estado.modo === '360') {
+            dibujarPanoramica360(mainCtx, 0, w, h, 0);
+          } else {
+            dibujarMaqueta3D(mainCtx, w, h);
+          }
+        }
+      }
+
+      if (estado.vrActivo) {
+        const vw = vrCanvas.width;
+        const vh = vrCanvas.height;
+        if (vw > 0 && vh > 0) {
+          const halfW = vw / 2;
+          dibujarPanoramica360(vrCtx, 0, halfW, vh, -0.028);
+          dibujarPanoramica360(vrCtx, halfW, halfW, vh, 0.028);
+        }
+      }
+
+      requestAnimationFrame(loopAnimacion);
+    }
+
+    // =========================================================================
+    // 9. EVENTOS DE INTERACCIÓN (MOUSE, TÁCTIL Y GIROSCOPIO VR)
+    // =========================================================================
+    function vincularEventosArrastre(elemento) {
+      elemento.addEventListener('pointerdown', (e) => {
+        estado.arrastrando = true;
+        estado.ultimoX = e.clientX;
+        estado.ultimoY = e.clientY;
+        estado.velX = 0;
+        estado.velY = 0;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!estado.arrastrando) return;
+        const dx = e.clientX - estado.ultimoX;
+        const dy = e.clientY - estado.ultimoY;
+        estado.ultimoX = e.clientX;
+        estado.ultimoY = e.clientY;
+
+        const sens = (estado.modo === '360' || estado.vrActivo) ? 0.0045 : 0.008;
+        estado.velX = dx * sens;
+        estado.velY = dy * sens;
+        estado.yaw += estado.velX;
+        estado.pitch = Math.max(-0.65, Math.min(0.85, estado.pitch + estado.velY));
+      });
+
+      window.addEventListener('pointerup', () => { estado.arrastrando = false; });
+
+      elemento.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        ajustarZoom(e.deltaY < 0 ? 0.1 : -0.1);
+      }, { passive: false });
+    }
+
+    window.addEventListener('deviceorientation', (e) => {
+      if (!estado.vrActivo || !estado.giroscopioVR || e.alpha === null) return;
+      estado.yaw = (e.alpha * Math.PI) / 180;
+      if (e.beta !== null) {
+        estado.pitch = Math.max(-0.5, Math.min(0.5, ((e.beta - 65) * Math.PI) / 180));
+      }
+    });
+
+    function toggleGiroscopioVR() {
+      estado.giroscopioVR = !estado.giroscopioVR;
+      document.getElementById('btn-vr-gyro').textContent = estado.giroscopioVR ? '📱 Giroscopio: ON' : '📱 Giroscopio: OFF';
+    }
+
+    // =========================================================================
+    // 10. MODO REALIDAD VIRTUAL, LIGHTBOX Y GOOGLE MAPS
+    // =========================================================================
+    function activarModoVR() {
+      estado.vrActivo = true;
+      document.getElementById('vr-overlay').classList.add('active');
+      redimensionarCanvases();
+
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission().catch(() => {});
+      }
+      mostrarToast('🥽 Modo Realidad Virtual activado • Mueve tu celular o arrastra la pantalla');
+    }
+
+    function salirModoVR() {
+      estado.vrActivo = false;
+      document.getElementById('vr-overlay').classList.remove('active');
+      redimensionarCanvases();
+    }
+
+    function abrirLightbox(id) {
+      const amb = AMBIENTES[id];
+      if (!amb) return;
+      document.getElementById('lightbox-img').src = amb.dataUrl;
+      document.getElementById('lightbox-title').textContent = `${amb.emoji} ${amb.titulo}`;
+      document.getElementById('lightbox-desc').textContent = amb.descripcion;
+      document.getElementById('lightbox-btn-360').onclick = () => {
+        cerrarLightbox();
+        activarAmbienteYModo(id, '360');
+      };
+      document.getElementById('lightbox-modal').classList.add('active');
+    }
+
+    function cerrarLightbox(e) {
+      if (!e || e.target.id === 'lightbox-modal') {
+        document.getElementById('lightbox-modal').classList.remove('active');
+      }
+    }
+
+    let tipoMapaActual = 'm';
+    let coordMapaActual = { lat: -12.0756, lng: -77.0468, label: 'Jr. Brigadier Mateo Pumacahua 1616, Jesus Maria, Lima' };
+
+    function actualizarIframeMapa() {
+      const iframe = document.getElementById('google-map-iframe');
+      if (!iframe) return;
+      const q = encodeURIComponent(`${coordMapaActual.lat},${coordMapaActual.lng} (${coordMapaActual.label})`);
+      iframe.src = `https://maps.google.com/maps?q=${q}&t=${tipoMapaActual}&z=17&output=embed`;
+    }
+
+    function cambiarTipoMapa(tipo) {
+      tipoMapaActual = tipo;
+      document.getElementById('btn-map-urbano').classList.toggle('active', tipo === 'm');
+      document.getElementById('btn-map-satelite').classList.toggle('active', tipo === 'k');
+      actualizarIframeMapa();
+    }
+
+    function centrarMapaEnPunto(lat, lng, label) {
+      coordMapaActual = { lat, lng, label };
+      actualizarIframeMapa();
+      mostrarToast(`📍 Mapa centrado en: ${label}`);
+    }
+
+    // =========================================================================
+    // 11. PLANOS, CALCULADORA Y RESERVAS
+    // =========================================================================
+    function seleccionarUnidad(num, precio, precioAntes, detalle, distribucion) {
+      document.querySelectorAll('.unit-box').forEach(b => b.classList.remove('active'));
+      const box = document.getElementById('unit-' + num);
+      if (box) box.classList.add('active');
+
+      document.getElementById('plano-titulo').textContent = `DEPTO ${num} • ${detalle}`;
+      document.getElementById('plano-precio').textContent = `S/ ${precio.toLocaleString()}`;
+      document.getElementById('plano-precio-antes').textContent = `S/ ${precioAntes.toLocaleString()}`;
+      document.getElementById('plano-distribucion').innerHTML = `<strong>Distribución:</strong> ${distribucion}`;
+
+      document.getElementById('precio').value = precio;
+      document.getElementById('calc-unit-tag').textContent = `Unidad seleccionada: DEPTO ${num} (${detalle})`;
+      calc();
+      mostrarToast(`☀️ Depto ${num} seleccionado (S/ ${precio.toLocaleString()})`);
+    }
+
+    function calc() {
+      const p = parseFloat(document.getElementById('precio').value) || 0;
+      const i = parseFloat(document.getElementById('ini').value) || 0;
+      const anos = parseInt(document.getElementById('plazo').value, 10) || 10;
+      const inicialMonto = p * (i / 100);
+      const saldo = Math.max(0, p - inicialMonto);
+      const cuota = Math.round(saldo / (anos * 12));
+
+      document.getElementById('res-plazo-label').textContent = `Cuota mensual referencial (${anos} años):`;
+      document.getElementById('res').textContent = 'Cuota: S/ ' + cuota.toLocaleString() + ' / mes';
+      document.getElementById('res-detalle').textContent =
+        `Inicial (${i}%): S/ ${Math.round(inicialMonto).toLocaleString()} • Saldo a financiar: S/ ${Math.round(saldo).toLocaleString()}`;
+    }
+
+    function toggleReservaForm() {
+      document.getElementById('reserva-form').classList.toggle('visible');
+    }
+
+    function confirmarSeparacion() {
+      const nombre = document.getElementById('res-nombre').value.trim();
+      const tel = document.getElementById('res-telefono').value.trim();
+      if (!nombre || !tel) {
+        mostrarToast('⚠️ Por favor ingresa tu nombre y teléfono para reservar.');
+        return;
+      }
+      document.getElementById('reserva-form').classList.remove('visible');
+      mostrarToast(`✅ ¡Gracias ${nombre}! Tu reserva con S/ 1,000 fue registrada. Te contactaremos al ${tel}.`);
+    }
+
+    function mostrarToast(mensaje) {
+      const toast = document.getElementById('toast');
+      toast.textContent = mensaje;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3600);
+    }
+
+    // =========================================================================
+    // 12. ARRANQUE INICIAL AL CARGAR LA PÁGINA
+    // =========================================================================
+    window.onload = function() {
+      generarTodosLosRenders();
+      renderizarGaleria();
+      seleccionarAmbiente('sala');
+      actualizarSimulacion4D();
+      calc();
+
+      redimensionarCanvases();
+      window.addEventListener('resize', redimensionarCanvases);
+
+      vincularEventosArrastre(document.getElementById('viewport-wrapper'));
+      vincularEventosArrastre(document.getElementById('vr-split-container'));
+
+      loopAnimacion();
+    };
+  </script>
+</body>
+</html>
