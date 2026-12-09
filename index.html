@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>PUMACAHUA 1684 • LA CASA DE TUS SUEÑOS • Torre 25 Pisos • Valeria Lawyer IA • 360°, 3D, 4D y VR</title>
+  <title>PUMACAHUA 1616 • LA CASA DE TUS SUEÑOS • Paseo Virtual Interactivo • Torre 25 Pisos • Valeria Lawyer IA</title>
   <style>
     /* =====================================================================
        1. VARIABLES DE DISEÑO Y PALETA OFICIAL (MARRÓN BAJO + AZULINO)
@@ -202,27 +202,6 @@
 
     .btn-secondary:hover { background: var(--marron-titulo); transform: translateY(-1px); }
 
-    .btn-valeria-hero {
-      background: linear-gradient(135deg, #3E2723, #00695C);
-      color: #FFE082;
-      padding: 13px 20px;
-      border: 2px solid #FFE082;
-      border-radius: 999px;
-      font-weight: 900;
-      width: 100%;
-      cursor: pointer;
-      margin-top: 10px;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 6px 18px rgba(62, 39, 35, 0.25);
-      transition: transform 0.18s ease;
-    }
-
-    .btn-valeria-hero:hover { transform: translateY(-2px); }
-
     .hero-visual {
       position: relative;
       border-radius: var(--radio-xl);
@@ -307,7 +286,7 @@
     }
 
     /* =====================================================================
-       4. EXPLORADOR MULTIMODO (360° + 3D + 4D + VR)
+       4. EXPLORADOR MULTIMODO + PASEO VIRTUAL TIPO MATTERPORT
        ===================================================================== */
     .explorer-shell {
       background: var(--card-crema);
@@ -398,7 +377,7 @@
     .viewport-wrapper {
       position: relative;
       width: 100%;
-      height: 490px;
+      height: 500px;
       border-radius: var(--radio-lg);
       overflow: hidden;
       border: 3px solid var(--marron-borde);
@@ -469,6 +448,94 @@
       color: #FFFFFF;
       border-color: var(--azulino-principal);
     }
+
+    /* =====================================================================
+       ANILLOS DE PISO INTERACTIVOS (WAYPOINTS ESTILO MATTERPORT) & JOYSTICK
+       ===================================================================== */
+    .floor-waypoints-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 13;
+    }
+
+    .floor-ring-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      background: rgba(0, 131, 143, 0.82);
+      backdrop-filter: blur(4px);
+      border: 3px solid #FFFFFF;
+      border-radius: 999px;
+      padding: 8px 16px;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 0 6px rgba(0, 184, 169, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+      animation: pulseFloorRing 2.4s infinite;
+    }
+
+    .floor-ring-btn:hover {
+      background: var(--azulino-vibrante);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .floor-ring-disc {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #FFE082;
+      background: rgba(255, 255, 255, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+    }
+
+    @keyframes pulseFloorRing {
+      0%, 100% { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 0 4px rgba(0, 184, 169, 0.45); }
+      50% { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 0 14px rgba(0, 184, 169, 0); }
+    }
+
+    /* Barra táctil inferior de caminata dentro del visor */
+    .walk-controls-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 16;
+      background: rgba(62, 39, 35, 0.90);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--azulino-vibrante);
+      border-radius: 999px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      max-width: 92%;
+    }
+
+    .walk-btn {
+      background: var(--azulino-principal);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .walk-btn:hover { background: var(--azulino-vibrante); transform: scale(1.04); }
+    .walk-btn.tour-active { background: #D84315; border-color: #FFE082; }
 
     /* =====================================================================
        ESTUDIO DE PERSONALIZACIÓN EN VIVO ("LA CASA DE TUS SUEÑOS")
@@ -663,10 +730,10 @@
     /* Minimapa Radar 360° */
     .minimap-radar {
       position: absolute;
-      bottom: 14px;
+      bottom: 62px;
       right: 14px;
-      width: 148px;
-      height: 148px;
+      width: 138px;
+      height: 138px;
       background: rgba(255, 248, 240, 0.95);
       backdrop-filter: blur(6px);
       border: 2px solid var(--azulino-principal);
@@ -699,36 +766,30 @@
     .hotspot-pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      background: var(--azulino-principal);
-      color: #FFFFFF;
-      border: 2px solid #FFFFFF;
+      background: rgba(62, 39, 35, 0.88);
+      color: #FFE082;
+      border: 1.5px solid #FFE082;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 11px;
+      padding: 5px 11px;
+      font-size: 10.5px;
       font-weight: 900;
       cursor: pointer;
       pointer-events: auto;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
-      gap: 5px;
-      animation: pulseHotspot 2.2s infinite;
+      gap: 4px;
       white-space: nowrap;
     }
 
-    .hotspot-pin:hover { background: var(--azulino-vibrante); transform: translate(-50%, -50%) scale(1.08); }
-
-    @keyframes pulseHotspot {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 184, 169, 0.7); }
-      50% { box-shadow: 0 0 0 9px rgba(0, 184, 169, 0); }
-    }
+    .hotspot-pin:hover { background: var(--azulino-principal); color: #FFFFFF; transform: translate(-50%, -50%) scale(1.06); }
 
     .floating-info-card {
       position: absolute;
-      bottom: 14px;
+      bottom: 62px;
       left: 14px;
       right: 14px;
-      max-width: 440px;
+      max-width: 420px;
       background: rgba(255, 248, 240, 0.97);
       backdrop-filter: blur(8px);
       border: 2px solid var(--azulino-vibrante);
@@ -805,7 +866,7 @@
       position: absolute;
       left: 12px;
       top: 58px;
-      bottom: 58px;
+      bottom: 64px;
       display: none;
       flex-direction: column;
       justify-content: center;
@@ -864,7 +925,7 @@
 
     .measure-banner {
       position: absolute;
-      bottom: 14px;
+      bottom: 62px;
       left: 14px;
       background: rgba(0, 131, 143, 0.94);
       color: #FFFFFF;
@@ -882,7 +943,7 @@
     .measure-banner.visible { display: inline-flex; }
 
     /* =====================================================================
-       VALERIA DE LAWYER IA (GUÍA INTELIGENTE CON VOZ CÁLIDA Y EMPÁTICA)
+       VALERIA DE LAWYER IA (CHAT EMPÁTICO + REPRODUCTOR DE AUDIO REAL .MP3)
        ===================================================================== */
     .valeria-fab {
       position: fixed;
@@ -949,7 +1010,7 @@
       position: fixed;
       bottom: 142px;
       right: 16px;
-      width: 375px;
+      width: 380px;
       max-width: calc(100vw - 32px);
       background: var(--card-crema);
       border: 3px solid var(--azulino-principal);
@@ -988,7 +1049,7 @@
       border-radius: 14px;
       font-size: 12.5px;
       line-height: 1.45;
-      max-width: 90%;
+      max-width: 92%;
     }
 
     .v-msg.bot {
@@ -1004,6 +1065,21 @@
       color: #FFFFFF;
       border-bottom-right-radius: 4px;
       align-self: flex-end;
+    }
+
+    .v-audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      background: #00838F;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .valeria-quick-chips {
@@ -1642,9 +1718,11 @@
       .packages-grid { grid-template-columns: repeat(2, 1fr); }
       .connectivity-grid { grid-template-columns: repeat(2, 1fr); }
       .mode-tabs { grid-template-columns: repeat(2, 1fr); }
-      .viewport-wrapper { height: 370px; }
-      .minimap-radar { width: 122px; height: 122px; bottom: 10px; right: 10px; }
+      .viewport-wrapper { height: 380px; }
+      .minimap-radar { width: 112px; height: 112px; bottom: 58px; right: 10px; }
       .valeria-fab { bottom: 76px; right: 12px; padding: 8px 12px 8px 8px; }
+      .walk-controls-bar { padding: 5px 8px; gap: 5px; }
+      .walk-btn { padding: 5px 9px; font-size: 10.5px; }
     }
   </style>
 </head>
@@ -1652,7 +1730,7 @@
 
   <!-- BARRA SUPERIOR -->
   <div class="topbar">
-    ✨ LA CASA DE TUS SUEÑOS • PUMACAHUA 1684 • TORRE MODERNA 25 PISOS • 🏊 PISCINA, 🏋️ GYM Y 🍖 ROOFTOP EN PISO 25
+    ✨ LA CASA DE TUS SUEÑOS • PUMACAHUA 1616 • PASEO VIRTUAL INTERACTIVO • TORRE 25 PISOS • 🏊 PISCINA, 🏋️ GYM Y 🔥 ROOFTOP PISO 25
   </div>
 
   <!-- NOTIFICACIÓN FLOTANTE -->
@@ -1664,14 +1742,14 @@
       <div class="hero-grid">
         <div class="hero-card">
           <div>
-            <div class="motto-banner">✨ LA CASA DE TUS SUEÑOS • DISEÑADA A TU GUSTO</div>
+            <div class="motto-banner">✨ LA CASA DE TUS SUEÑOS • CAMINA POR DENTRO EN VIVO</div>
             <div class="badge-row">
-              <span class="badge-sol">🏢 TORRE 25 PISOS</span>
-              <span class="badge-pool" onclick="activarAmbienteYModo('piscina', '360')">🏊 PISCINA, GYM & ROOFTOP PISO 25</span>
+              <span class="badge-sol">🚶 PASEO VIRTUAL 1RA PERSONA</span>
+              <span class="badge-pool" onclick="caminarHaciaAmbiente('piscina')">🏊 PISCINA, GYM & ROOFTOP PISO 25</span>
             </div>
-            <h1>PUMACAHUA <span>1684</span></h1>
-            <p class="hero-location">📍 Jr. Pumacahua 1684 • A 1 cdra. de Av. Salaverry<br>Jesús María - Lima</p>
-            <p class="hero-sub">Porque es <strong>La Casa de Tus Sueños</strong>, tú eliges en vivo el color de paredes, pisos, muebles y acabados modernos de cada ambiente con la guía de <strong>Valeria (Lawyer IA)</strong>.</p>
+            <h1>PUMACAHUA <span>1616</span></h1>
+            <p class="hero-location">📍 Jr. Pumacahua 1616 • A 1 cdra. de Av. Salaverry<br>Jesús María - Lima</p>
+            <p class="hero-sub">Camina por dentro de los ambientes como si estuvieras ahí, personaliza en vivo paredes, pisos y muebles, y conversa con <strong>Valeria (Lawyer IA)</strong>.</p>
 
             <div class="hero-metrics">
               <div class="metric-pill">
@@ -1679,8 +1757,8 @@
                 <span>Deptos 68 – 118 m²</span>
               </div>
               <div class="metric-pill">
-                <strong>🏊 🏋️ 🍖 Piso 25</strong>
-                <span>Piscina + Gym + Rooftop</span>
+                <strong>🚶 Paseo 360°</strong>
+                <span>Avanza Paso a Paso</span>
               </div>
               <div class="metric-pill">
                 <strong>👩‍⚖️ Valeria IA</strong>
@@ -1690,26 +1768,23 @@
           </div>
 
           <div>
-            <button class="btn-primary" onclick="activarAmbienteYModo('sala', '360'); setTimeout(()=>document.getElementById('customizer-panel').scrollIntoView({behavior:'smooth'}), 350);">
-              🎨 DISEÑAR EN VIVO LA CASA DE MIS SUEÑOS
+            <button class="btn-primary" onclick="caminarHaciaAmbiente('fachada'); document.getElementById('explorador').scrollIntoView({behavior:'smooth'});">
+              🚶 INICIAR PASEO VIRTUAL POR DENTRO DEL EDIFICIO
             </button>
-            <button class="btn-valeria-hero" onclick="activarBienvenidaValeriaConVoz()">
-              🔊 ESCUCHAR A VALERIA • LAWYER IA (GUÍA CON VOZ)
-            </button>
-            <button class="btn-secondary" onclick="activarAmbienteYModo('fachada', '3d')">
-              🏢 VER TORRE MODERNA 25 PISOS EN 3D Y 360°
+            <button class="btn-secondary" onclick="caminarHaciaAmbiente('sala'); setTimeout(()=>document.getElementById('customizer-panel').scrollIntoView({behavior:'smooth'}), 350);">
+              🎨 PERSONALIZAR COLORES Y ACABADOS DE MI DEPA
             </button>
           </div>
         </div>
 
         <!-- Frontis Moderno de 25 Pisos (frontis.jpeg) -->
-        <div class="hero-visual" onclick="activarAmbienteYModo('fachada', '360')">
-          <img id="hero-fachada-img" src="frontis.jpeg" alt="Frontis Torre Moderna 25 Pisos Pumacahua 1684 - Jesús María">
+        <div class="hero-visual" onclick="caminarHaciaAmbiente('fachada'); document.getElementById('explorador').scrollIntoView({behavior:'smooth'});">
+          <img id="hero-fachada-img" src="frontis.jpeg" alt="Frontis Torre Moderna 25 Pisos Pumacahua 1616 - Jesús María">
           <div class="hero-visual-overlay">
-            <span class="hero-tag-top">🏢 TORRE 25 PISOS • PISCINA, GYM Y ROOFTOP EN PISO 25</span>
+            <span class="hero-tag-top">🚶 TOCA PARA ENTRAR Y CAMINAR POR EL EDIFICIO</span>
             <div class="hero-tag-bottom">
-              <h3>La Casa de Tus Sueños • Arquitectura Moderna 25 Niveles</h3>
-              <p>Toca para recorrer los ambientes reales en 360°, personalizar acabados o conversar con Valeria IA.</p>
+              <h3>La Casa de Tus Sueños • Torre Moderna 25 Niveles</h3>
+              <p>Toca los anillos luminosos en el piso para recorrer cada ambiente o usa el tour guiado automático.</p>
             </div>
           </div>
         </div>
@@ -1718,14 +1793,14 @@
   </header>
 
   <!-- =======================================================================
-       SECCIÓN 1: SHOWROOM INMERSIVO + CONFIGURADOR "LA CASA DE TUS SUEÑOS"
+       SECCIÓN 1: PASEO VIRTUAL INTERACTIVO + CONFIGURADOR "LA CASA DE TUS SUEÑOS"
        ======================================================================= -->
   <section id="explorador" class="main-section">
     <div class="container">
       <div class="section-header" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px;">
         <div>
-          <h2>🔄 SHOWROOM 360° • 3D TORRE 25P • 4D • VR • DISEÑO PERSONALIZADO EN VIVO</h2>
-          <p>Recorre tus renders reales en 360°, cambia colores de paredes, pisos y muebles sobre cada ambiente y consulta a Valeria de Lawyer IA.</p>
+          <h2>🚶 PASEO VIRTUAL INTERACTIVO • 3D TORRE 25P • 4D • VR • DISEÑO EN VIVO</h2>
+          <p>Toca los círculos luminosos en el piso (o usa las flechas ↑ ↓ ← →) para caminar entre ambientes como si estuvieras dentro del edificio.</p>
         </div>
         <button class="hud-btn" style="background:var(--marron-titulo); color:#FFE082; border-color:var(--azulino-vibrante);" onclick="abrirPanelAsesor()">
           📊 Panel Comercial / Cotizador PRO
@@ -1736,8 +1811,8 @@
         <!-- 4 Pestañas Principales -->
         <div class="mode-tabs">
           <button class="mode-btn active" id="tab-360" onclick="cambiarModo('360')">
-            <span>🔄 VISTA 360° GRADOS</span>
-            <span class="mode-sub">Panorámica + Hotspots</span>
+            <span>🚶 PASEO VIRTUAL 360°</span>
+            <span class="mode-sub">Caminar Paso a Paso</span>
           </button>
           <button class="mode-btn" id="tab-3d" onclick="cambiarModo('3d')">
             <span>🧊 MAQUETA 3D</span>
@@ -1753,23 +1828,23 @@
           </button>
         </div>
 
-        <!-- Selector de los 10 Ambientes Reales -->
+        <!-- Selector Directo de los 10 Ambientes -->
         <div class="env-groups">
           <div class="env-group-row">
             <span class="env-group-label">🏠 Interiores:</span>
-            <button class="env-btn active" id="env-sala" onclick="seleccionarAmbiente('sala')">🛋️ Sala y Comedor</button>
-            <button class="env-btn" id="env-cocina" onclick="seleccionarAmbiente('cocina')">🍳 Cocina Isla Mármol</button>
-            <button class="env-btn" id="env-dormJoven" onclick="seleccionarAmbiente('dormJoven')">🎮 Dormitorio Juvenil</button>
-            <button class="env-btn" id="env-dormNina" onclick="seleccionarAmbiente('dormNina')">🌸 Dormitorio Niña</button>
-            <button class="env-btn" id="env-bano" onclick="seleccionarAmbiente('bano')">🛁 Baño Principal SPA</button>
+            <button class="env-btn active" id="env-sala" onclick="caminarHaciaAmbiente('sala')">🛋️ Sala y Comedor</button>
+            <button class="env-btn" id="env-cocina" onclick="caminarHaciaAmbiente('cocina')">🍳 Cocina Isla Mármol</button>
+            <button class="env-btn" id="env-dormJoven" onclick="caminarHaciaAmbiente('dormJoven')">🎮 Dormitorio Juvenil</button>
+            <button class="env-btn" id="env-dormNina" onclick="caminarHaciaAmbiente('dormNina')">🌸 Dormitorio Niña</button>
+            <button class="env-btn" id="env-bano" onclick="caminarHaciaAmbiente('bano')">🛁 Baño Principal SPA</button>
           </div>
           <div class="env-group-row">
             <span class="env-group-label">🏢 Torre & Piso 25:</span>
-            <button class="env-btn pool-star" id="env-fachada" onclick="seleccionarAmbiente('fachada')">🏢 Frontis Torre 25P</button>
-            <button class="env-btn pool-star" id="env-aerea" onclick="seleccionarAmbiente('aerea')">🚁 Frontis Desde lo Alto</button>
-            <button class="env-btn pool-star" id="env-piscina" onclick="seleccionarAmbiente('piscina')">🏊 Piscina Infinita Piso 25</button>
-            <button class="env-btn pool-star" id="env-gym" onclick="seleccionarAmbiente('gym')">🏋️ Sky Gym Piso 25</button>
-            <button class="env-btn" id="env-rooftop" onclick="seleccionarAmbiente('rooftop')">🔥 Rooftop Lounge Piso 25</button>
+            <button class="env-btn pool-star" id="env-fachada" onclick="caminarHaciaAmbiente('fachada')">🏢 Frontis Torre 25P</button>
+            <button class="env-btn pool-star" id="env-aerea" onclick="caminarHaciaAmbiente('aerea')">🚁 Frontis Desde lo Alto</button>
+            <button class="env-btn pool-star" id="env-piscina" onclick="caminarHaciaAmbiente('piscina')">🏊 Piscina Infinita Piso 25</button>
+            <button class="env-btn pool-star" id="env-gym" onclick="caminarHaciaAmbiente('gym')">🏋️ Sky Gym Piso 25</button>
+            <button class="env-btn" id="env-rooftop" onclick="caminarHaciaAmbiente('rooftop')">🔥 Rooftop Lounge Piso 25</button>
           </div>
         </div>
 
@@ -1777,6 +1852,16 @@
         <div class="viewport-wrapper" id="viewport-wrapper">
           <canvas id="main-canvas"></canvas>
           <img id="hd-render-img" class="hd-render-view" alt="Render Arquitectónico HD" style="display:none;">
+
+          <!-- Anillos Luminosos de Piso (Waypoints estilo Matterport / Street View) -->
+          <div class="floor-waypoints-layer" id="floor-waypoints-layer"></div>
+
+          <!-- Barra Táctil de Caminata en Primera Persona -->
+          <div class="walk-controls-bar" id="walk-controls-bar">
+            <button class="walk-btn" onclick="darPasoAdelante()" title="Avanzar un paso dentro del ambiente">⬆️ Dar Paso</button>
+            <button class="walk-btn" onclick="avanzarSiguienteAmbiente()" title="Caminar al siguiente ambiente">🚶 Siguiente Ambiente →</button>
+            <button class="walk-btn" id="btn-tour-auto" onclick="toggleTourGuiado()">▶️ Tour Guiado</button>
+          </div>
 
           <!-- Selector de Niveles en Maqueta 3D (Torre 25 Pisos) -->
           <div class="tower-floor-picker" id="tower-floor-picker">
@@ -1797,12 +1882,12 @@
             <button class="close-mini" onclick="limpiarMedicionLaser()" title="Limpiar medición">↺</button>
           </div>
 
-          <!-- Capa de Hotspots 360° -->
+          <!-- Capa de Hotspots Informativos -->
           <div class="hotspot-layer" id="hotspot-layer"></div>
 
           <!-- Minimapa Radar 360° -->
           <div class="minimap-radar" id="minimap-radar">
-            <div class="minimap-title">🧭 Radar Planta 360°</div>
+            <div class="minimap-title">🧭 Mapa del Recorrido</div>
             <svg class="minimap-svg" viewBox="0 0 120 110">
               <rect x="6" y="6" width="108" height="98" rx="8" fill="#EDE0D4" stroke="#8D6E63" stroke-width="2"/>
               <rect x="10" y="10" width="48" height="16" fill="#E0F2F1" stroke="#00838F" stroke-width="1"/>
@@ -1816,11 +1901,11 @@
                 <circle cx="0" cy="0" r="4.5" fill="#00838F" stroke="#FFFFFF" stroke-width="1.5"/>
               </g>
 
-              <circle class="radar-dot" cx="34" cy="18" r="4" fill="#00695C" onclick="seleccionarAmbiente('rooftop')"><title>Rooftop</title></circle>
-              <circle class="radar-dot" cx="34" cy="47" r="4.5" fill="#5D4037" onclick="seleccionarAmbiente('sala')"><title>Sala Comedor</title></circle>
-              <circle class="radar-dot" cx="34" cy="84" r="4" fill="#00838F" onclick="seleccionarAmbiente('cocina')"><title>Cocina</title></circle>
-              <circle class="radar-dot" cx="84" cy="34" r="4" fill="#5D4037" onclick="seleccionarAmbiente('dormJoven')"><title>Dormitorios</title></circle>
-              <circle class="radar-dot" cx="84" cy="79" r="4" fill="#00838F" onclick="seleccionarAmbiente('piscina')"><title>Piscina Piso 25</title></circle>
+              <circle class="radar-dot" cx="34" cy="18" r="4" fill="#00695C" onclick="caminarHaciaAmbiente('rooftop')"><title>Rooftop</title></circle>
+              <circle class="radar-dot" cx="34" cy="47" r="4.5" fill="#5D4037" onclick="caminarHaciaAmbiente('sala')"><title>Sala Comedor</title></circle>
+              <circle class="radar-dot" cx="34" cy="84" r="4" fill="#00838F" onclick="caminarHaciaAmbiente('cocina')"><title>Cocina</title></circle>
+              <circle class="radar-dot" cx="84" cy="34" r="4" fill="#5D4037" onclick="caminarHaciaAmbiente('dormJoven')"><title>Dormitorios</title></circle>
+              <circle class="radar-dot" cx="84" cy="79" r="4" fill="#00838F" onclick="caminarHaciaAmbiente('piscina')"><title>Piscina Piso 25</title></circle>
             </svg>
           </div>
 
@@ -1834,16 +1919,16 @@
               <button class="hud-btn active" id="btn-light-sol" onclick="cambiarIluminacion('sol')">☀️ Día de Sol</button>
               <button class="hud-btn" id="btn-light-tarde" onclick="cambiarIluminacion('tarde')">🌅 Atardecer</button>
               <button class="hud-btn" id="btn-light-noche" onclick="cambiarIluminacion('noche')">🌙 Noche</button>
-              <button class="hud-btn active" id="btn-view-360" onclick="alternarVistaHD(false)">🔄 Panorámica 360°</button>
+              <button class="hud-btn active" id="btn-view-360" onclick="alternarVistaHD(false)">🚶 Paseo 360°</button>
               <button class="hud-btn" id="btn-view-hd" onclick="alternarVistaHD(true)">🖼️ Vista Fija HD</button>
               <button class="hud-btn" id="btn-model-3d" style="display:none;" onclick="alternarModelo3D()">🏢 Ver Torre 25 Pisos 3D</button>
-              <button class="hud-btn active" id="btn-autorotate" onclick="toggleAutoRotate()">⟳ Auto-Giro</button>
+              <button class="hud-btn" id="btn-autorotate" onclick="toggleAutoRotate()">⟳ Giro Suave</button>
               <button class="hud-btn" onclick="ajustarZoom(0.15)">＋</button>
               <button class="hud-btn" onclick="ajustarZoom(-0.15)">－</button>
               <button class="hud-btn" id="btn-cam-3d" style="display:none;" onclick="alternarCamara3D()">👁️ Vista Peatón</button>
               <button class="hud-btn" id="btn-orbital" onclick="toggleVueloOrbital()">🚁 Vuelo Orbital</button>
               <button class="hud-btn" id="btn-measure" onclick="toggleMedicionLaser()">📏 Medir Láser</button>
-              <button class="hud-btn" id="btn-audio" onclick="toggleAudioAmbiental()">🔇 Audio</button>
+              <button class="hud-btn" id="btn-audio" onclick="toggleAudioAmbiental()">🔇 Sonido Ambiente</button>
               <label class="hud-btn" style="cursor:pointer; background:#FFE082; border-color:#8D6E63;">
                 📸 Subir Renders Extra
                 <input type="file" multiple accept="image/*" style="display:none;" onchange="cargarRenderPropio(event)">
@@ -1858,7 +1943,7 @@
               <button class="close-mini" onclick="cerrarTarjetaFlotante()">✕</button>
             </div>
             <p id="fic-desc" style="font-size:12px; color:#4E342E; margin-bottom:8px;">Descripción del material.</p>
-            <button id="fic-action-btn" class="btn-gallery-360" style="width:auto; padding:6px 14px;" onclick="accionTarjetaFlotante()">Ir al ambiente →</button>
+            <button id="fic-action-btn" class="btn-gallery-360" style="width:auto; padding:6px 14px;" onclick="accionTarjetaFlotante()">Caminar allí →</button>
           </div>
         </div>
 
@@ -2045,7 +2130,7 @@
             <h3 id="desc-title" style="color:var(--marron-titulo); font-size:18px;">🛋️ SALA Y COMEDOR PANORÁMICO</h3>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="hud-btn" style="background:#3E2723; color:#FFE082;" onclick="valeriaExplicarAmbienteActual()">
-                🔊 Que Valeria me explique este ambiente
+                👩‍⚖️ Consultar este ambiente con Valeria IA
               </button>
               <button class="hud-btn" style="background:var(--azulino-vibrante); color:#fff; border:none;" onclick="activarModoVR()">
                 🥽 Ver en Realidad Virtual
@@ -2073,7 +2158,7 @@
     <div class="container">
       <div class="section-header">
         <h2>📸 GALERÍA COMPLETA: LA CASA DE TUS SUEÑOS • TORRE 25P Y PISO 25</h2>
-        <p>Toca cualquier render para ampliarlo en HD o ábrelo directamente en el visor 360°, Personalizador y Realidad Virtual.</p>
+        <p>Toca cualquier render para ampliarlo en HD o entra directamente a caminar por ese espacio.</p>
       </div>
 
       <div class="gallery-grid" id="gallery-grid"></div>
@@ -2087,7 +2172,7 @@
     <div class="container">
       <div class="section-header">
         <h2>🗺️ UBICACIÓN ESTRATÉGICA: GOOGLE MAPS & GOOGLE EARTH 3D</h2>
-        <p>Jr. Brigadier Mateo Pumacahua 1684, Jesús María 15072, Lima, Perú • A 1 cuadra de Av. Salaverry.</p>
+        <p>Jr. Brigadier Mateo Pumacahua 1616, Jesús María 15072, Lima, Perú • A 1 cuadra de Av. Salaverry.</p>
       </div>
 
       <div class="maps-shell">
@@ -2095,7 +2180,7 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="hud-btn active" id="btn-map-urbano" onclick="cambiarTipoMapa('m')">🗺️ Mapa Urbano</button>
             <button class="hud-btn" id="btn-map-satelite" onclick="cambiarTipoMapa('k')">🛰️ Vista Satélite</button>
-            <button class="hud-btn" onclick="centrarMapaEnPunto(-12.0756, -77.0468, 'Jr. Pumacahua 1684 • Torre 25 Pisos')">📍 Centrar en Pumacahua 1684</button>
+            <button class="hud-btn" onclick="centrarMapaEnPunto(-12.0756, -77.0468, 'Jr. Pumacahua 1616 • Torre 25 Pisos')">📍 Centrar en Pumacahua 1616</button>
           </div>
           <span class="chip">📌 Jesús María • Zona Residencial Consolidada</span>
         </div>
@@ -2103,10 +2188,10 @@
         <div class="maps-frame-box">
           <iframe
             id="google-map-iframe"
-            title="Mapa Interactivo Jr. Pumacahua 1684, Jesús María, Lima"
+            title="Mapa Interactivo Jr. Pumacahua 1616, Jesús María, Lima"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=-12.0756,-77.0468+(Jr.+Brigadier+Mateo+Pumacahua+1684,+Jesus+Maria,+Lima)&t=m&z=17&output=embed">
+            src="https://maps.google.com/maps?q=-12.0756,-77.0468+(Jr.+Brigadier+Mateo+Pumacahua+1616,+Jesus+Maria,+Lima)&t=m&z=17&output=embed">
           </iframe>
         </div>
 
@@ -2166,7 +2251,7 @@
     <div class="container">
       <div class="section-header">
         <h2>🏠 BUSCADOR INTELIGENTE DE UNIDADES Y PLANOS (25 PISOS)</h2>
-        <p>Filtra por tipología, compara departamentos lado a lado o toca una habitación en el plano para recorrerla y personalizarla en 360°.</p>
+        <p>Filtra por tipología, compara departamentos lado a lado o toca una habitación en el plano para caminar por ella en 360°.</p>
       </div>
 
       <!-- Barra de Filtros y Comparador -->
@@ -2229,33 +2314,33 @@
 
           <div class="svg-blueprint-box">
             <div style="font-size:11px; font-weight:800; color:var(--marron-medio); margin-bottom:6px; text-align:center;">
-              👆 TOCA UN AMBIENTE EN EL PLANO PARA RECORRERLO Y PERSONALIZARLO EN 360°
+              👆 TOCA UN AMBIENTE EN EL PLANO PARA CAMINAR POR ÉL Y PERSONALIZARLO EN 360°
             </div>
             <svg viewBox="0 0 420 230" width="100%" height="auto" style="border-radius:10px; display:block;">
               <rect x="0" y="0" width="420" height="230" fill="#FFF8F0" stroke="#8D6E63" stroke-width="3"/>
-              <g class="room-zone" onclick="activarAmbienteYModo('bano', '360')">
+              <g class="room-zone" onclick="caminarHaciaAmbiente('bano'); document.getElementById('explorador').scrollIntoView({behavior:'smooth'});">
                 <rect x="12" y="12" width="195" height="42" fill="#E0F2F1" stroke="#00838F" stroke-width="2"/>
                 <text x="110" y="37" text-anchor="middle" font-size="11" font-weight="bold" fill="#00695C">🛁 BAÑO PRINCIPAL SPA</text>
               </g>
-              <g class="room-zone" onclick="activarAmbienteYModo('sala', '360')">
+              <g class="room-zone" onclick="caminarHaciaAmbiente('sala'); document.getElementById('explorador').scrollIntoView({behavior:'smooth'});">
                 <rect x="12" y="54" width="195" height="96" fill="#EDE0D4" stroke="#5D4037" stroke-width="2"/>
                 <text x="110" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#3E2723">🛋️ SALA Y COMEDOR</text>
                 <text x="110" y="115" text-anchor="middle" font-size="10" fill="#6D4C41">Vista Panorámica • Editable</text>
               </g>
-              <g class="room-zone" onclick="activarAmbienteYModo('cocina', '360')">
+              <g class="room-zone" onclick="caminarHaciaAmbiente('cocina'); document.getElementById('explorador').scrollIntoView({behavior:'smooth'});">
                 <rect x="12" y="150" width="195" height="68" fill="#B2DFDB" stroke="#00838F" stroke-width="2"/>
                 <text x="110" y="182" text-anchor="middle" font-size="12" font-weight="bold" fill="#00695C">🍳 COCINA ISLA MÁRMOL</text>
                 <text x="110" y="198" text-anchor="middle" font-size="10" fill="#004D40">Acabados a Elección</text>
               </g>
-              <g class="room-zone" onclick="activarAmbienteYModo('dormJoven', '360')">
+              <g class="room-zone" onclick="caminarHaciaAmbiente('dormJoven'); document.getElementById('explorador').scrollIntoView({behavior:'smooth'});">
                 <rect x="207" y="12" width="201" height="59" fill="#D7C4B0" stroke="#5D4037" stroke-width="2"/>
                 <text x="307" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#3E2723">🎮 DORM. JUVENIL / ESTUDIO</text>
               </g>
-              <g class="room-zone" onclick="activarAmbienteYModo('dormNina', '360')">
+              <g class="room-zone" onclick="caminarHaciaAmbiente('dormNina'); document.getElementById('explorador').scrollIntoView({behavior:'smooth'});">
                 <rect x="207" y="71" width="201" height="59" fill="#F5EBE0" stroke="#5D4037" stroke-width="2"/>
                 <text x="307" y="104" text-anchor="middle" font-size="11" font-weight="bold" fill="#3E2723">🌸 DORM. NIÑA / PRINCIPAL</text>
               </g>
-              <g class="room-zone" onclick="activarAmbienteYModo('piscina', '360')">
+              <g class="room-zone" onclick="caminarHaciaAmbiente('piscina'); document.getElementById('explorador').scrollIntoView({behavior:'smooth'});">
                 <rect x="207" y="130" width="201" height="88" fill="#00B8A9" fill-opacity="0.28" stroke="#00838F" stroke-width="2"/>
                 <text x="307" y="170" text-anchor="middle" font-size="12" font-weight="bold" fill="#00695C">🏊 🏋️ SKY CLUB PISO 25</text>
                 <text x="307" y="188" text-anchor="middle" font-size="10" fill="#004D40">Piscina + Gym + Rooftop</text>
@@ -2330,7 +2415,7 @@
         <div>
           <div class="section-header">
             <h2>📊 AVANCE DE OBRA TORRE 25 PISOS</h2>
-            <p>Seguimiento real de construcción en Jr. Pumacahua 1684.</p>
+            <p>Seguimiento real de construcción en Jr. Pumacahua 1616.</p>
           </div>
           <div class="card">
             <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;">
@@ -2416,16 +2501,16 @@
   </section>
 
   <!-- =======================================================================
-       VALERIA DE LAWYER IA (BOTÓN FLOTANTE + PANEL CON VOZ CÁLIDA Y EMPÁTICA)
+       VALERIA DE LAWYER IA (CHAT EMPÁTICO + AUDIO REAL .MP3)
        ======================================================================= -->
-  <button class="valeria-fab" onclick="activarBienvenidaValeriaConVoz()" title="Habla y escucha a Valeria de Lawyer IA">
+  <button class="valeria-fab" onclick="toggleValeriaDrawer()" title="Conversa con Valeria de Lawyer IA">
     <div class="valeria-avatar">
       👩‍⚖️
       <span class="valeria-online-dot"></span>
     </div>
     <div class="valeria-fab-text">
       <strong>Valeria • Lawyer IA</strong>
-      <span>🔊 Toca para oírme</span>
+      <span>Guía Inmobiliaria & Legal</span>
     </div>
   </button>
 
@@ -2435,22 +2520,21 @@
         <div class="valeria-avatar" style="width:36px; height:36px; font-size:18px;">👩‍⚖️</div>
         <div>
           <strong style="font-size:14px; color:#FFE082; display:block;">Valeria • Lawyer IA</strong>
-          <span style="font-size:11px; color:#E0F2F1;">Tu guía empática comercial y legal</span>
+          <span style="font-size:11px; color:#E0F2F1;">Asesora empática comercial y legal</span>
         </div>
       </div>
       <div style="display:flex; gap:6px; align-items:center;">
-        <button class="hud-btn" id="btn-valeria-voz" style="padding:5px 9px; font-size:11px;" onclick="toggleVozValeria()" title="Activar o silenciar la voz de Valeria">🔊 Voz ON</button>
-        <button class="close-mini" onclick="cerrarValeriaDrawer()">✕</button>
+        <button class="close-mini" onclick="toggleValeriaDrawer()">✕</button>
       </div>
     </div>
 
     <div class="valeria-messages" id="valeria-messages"></div>
 
     <div class="valeria-quick-chips">
-      <button class="v-chip" onclick="preguntarValeria('Muestrame los Dormitorios')">⚖️Paseo </button>
-      <button class="v-chip" onclick="preguntarValeria('Llévame a ver la piscina del piso 25')">🏊 Piscina Piso 25</button>
+      <button class="v-chip" onclick="preguntarValeria('¿Qué respaldo legal tiene la compra?')">⚖️ Respaldo Legal</button>
+      <button class="v-chip" onclick="preguntarValeria('Llévame a caminar por la piscina del piso 25')">🏊 Piscina Piso 25</button>
       <button class="v-chip" onclick="preguntarValeria('Ayúdame a personalizar mi departamento')">🎨 Personalizar Depa</button>
-      <button class="v-chip" onclick="preguntarValeria('Muestrame mi Sala)">💰 Escoge tus combinaciones</button>
+      <button class="v-chip" onclick="preguntarValeria('¿Cómo separo con S/ 1,000?')">💰 Separar S/ 1,000</button>
     </div>
 
     <div class="valeria-input-bar">
@@ -2458,7 +2542,6 @@
       <button onclick="enviarPreguntaValeria()">Enviar</button>
     </div>
   </div>
-
 
   <!-- =======================================================================
        OVERLAY DE REALIDAD VIRTUAL (VR ESTEREOSCÓPICO FULLSCREEN)
@@ -2496,7 +2579,7 @@
           <p id="lightbox-desc" style="color:var(--marron-sub); font-size:12px;">Descripción</p>
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn-primary" id="lightbox-btn-360" style="width:auto; padding:10px 18px; font-size:13px;">🔄 Abrir en 360° y Personalizar</button>
+          <button class="btn-primary" id="lightbox-btn-360" style="width:auto; padding:10px 18px; font-size:13px;">🚶 Caminar aquí y Personalizar</button>
           <button class="hud-btn" onclick="cerrarLightbox()">✕ Cerrar</button>
         </div>
       </div>
@@ -2535,7 +2618,7 @@
   </button>
 
   <!-- =======================================================================
-       MOTOR JAVASCRIPT 100% AUTÓNOMO (RENDERS NATIVOS MÓVIL + VALERIA IA + 360° + 3D + 4D + VR)
+       MOTOR JAVASCRIPT 100% AUTÓNOMO (PASEO MATTERPORT + VALERIA AUDIO REAL + 360° + 3D + 4D + VR)
        ======================================================================= -->
   <script>
     // =========================================================================
@@ -2630,7 +2713,7 @@
       document.getElementById('lbl-led').textContent = cfg.ledNombre;
 
       if (sincronizarVisor && estado.ambienteId !== ambId) {
-        seleccionarAmbiente(ambId);
+        caminarHaciaAmbiente(ambId);
       }
     }
 
@@ -2653,9 +2736,8 @@
       const lbl = document.getElementById(lblMap[categoria]);
       if (lbl) lbl.textContent = nombre;
 
-      regenerarRendersPersonalizados();
       actualizarEtiquetaPersonalizacion();
-      mostrarToast(`🎨 ${AMBIENTES[ambienteDisenoActivo].nombre}: ${nombre} aplicado en vivo`);
+      mostrarToast(`🎨 ${AMBIENTES[ambienteDisenoActivo].nombre}: ${nombre} aplicado sobre tu render`);
     }
 
     function aplicarEstiloPredefinido(clave) {
@@ -2672,7 +2754,6 @@
       const btnPreset = document.getElementById('preset-' + clave);
       if (btnPreset) btnPreset.classList.add('active');
 
-      regenerarRendersPersonalizados();
       actualizarEtiquetaPersonalizacion();
       mostrarToast(`✨ Estilo aplicado en ${AMBIENTES[ambienteDisenoActivo].nombre}`);
     }
@@ -2682,7 +2763,6 @@
       Object.keys(DISENO_POR_AMBIENTE).forEach(k => {
         DISENO_POR_AMBIENTE[k] = { ...base };
       });
-      regenerarRendersPersonalizados();
       actualizarEtiquetaPersonalizacion();
       mostrarToast(`🪄 Tono de ${AMBIENTES[ambienteDisenoActivo].nombre} aplicado a todos los ambientes`);
     }
@@ -2692,7 +2772,6 @@
       const btn = document.getElementById('btn-antes-despues');
       btn.classList.toggle('active', mostrarAntesBase);
       btn.textContent = mostrarAntesBase ? '✨ Volver a Mi Diseño' : '👁️ Ver Render Original (Antes)';
-      regenerarRendersPersonalizados();
       mostrarToast(mostrarAntesBase ? '👁️ Mostrando render original sin filtros' : '✨ Mostrando tu personalización');
     }
 
@@ -2738,29 +2817,34 @@
 
     function descargarPostalDiseno() {
       const amb = AMBIENTES[estado.ambienteId];
-      if (!amb) return;
+      const img = imagenesCargadas[estado.ambienteId];
+      if (!amb || !img) return;
       const c = document.createElement('canvas');
       c.width = 1280;
       c.height = 720;
       const ctx = c.getContext('2d');
-      dibujarPanoramica360(ctx, 0, 1280, 720, 0);
-
-      ctx.fillStyle = 'rgba(62, 39, 35, 0.85)';
-      ctx.fillRect(24, 654, 620, 36);
-      ctx.fillStyle = '#FFE082';
-      ctx.font = 'bold 15px sans-serif';
-      ctx.fillText(`LA CASA DE TUS SUEÑOS • PUMACAHUA 1684 • ${amb.titulo}`, 38, 677);
+      ctx.drawImage(img, 0, 0, 1280, 720);
+      aplicarFiltrosOpticosEnContexto(ctx, estado.ambienteId, 0, 1280, 720);
+      ctx.fillStyle = 'rgba(62, 39, 35, 0.82)';
+      ctx.fillRect(20, 668, 600, 32);
+      ctx.fillStyle = '#FFF8F0';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText(`LA CASA DE TUS SUEÑOS • PUMACAHUA 1616 • ${amb.titulo}`, 34, 689);
 
       const a = document.createElement('a');
-      a.href = c.toDataURL('image/jpeg', 0.9);
-      a.download = `LaCasaDeTusSuenos_Pumacahua 1684_${amb.id}.jpg`;
+      a.href = c.toDataURL('image/jpeg', 0.92);
+      a.download = `LaCasaDeTusSuenos_Pumacahua1616_${amb.id}.jpg`;
       a.click();
       mostrarToast('📥 ¡Ficha visual de La Casa de Tus Sueños descargada!');
     }
 
     // =========================================================================
-    // 2. CATÁLOGO DE TUS 10 RENDERS REALES (EXACTOS COMO LOS SUBES A GITHUB)
+    // 2. CATÁLOGO DE LOS 10 AMBIENTES + WAYPOINTS DE PISO (ESTILO MATTERPORT)
     // =========================================================================
+    const RUTA_PASEO_COMPLETO = [
+      'fachada', 'sala', 'cocina', 'dormJoven', 'dormNina', 'bano', 'piscina', 'gym', 'rooftop', 'aerea'
+    ];
+
     const AMBIENTES = {
       sala: {
         id: 'sala',
@@ -2771,10 +2855,14 @@
         titulo: 'SALA Y COMEDOR PANORÁMICO',
         descripcion: 'Sala comedor panorámica con ventanales de piso a techo, comedor de mármol para 8 personas, luminarias esféricas de cristal y vista abierta a los parques de Jesús María.',
         chips: ['☀️ Vista Panorámica', '🪨 Comedor Mármol', '🎨 Colores Editables', '🌳 Vista Parques'],
+        floorWaypoints: [
+          { x: 0.44, y: 0.78, label: '🍳 Caminar a la Cocina', destino: 'cocina' },
+          { x: 0.72, y: 0.74, label: '🎮 Ir a Dormitorios', destino: 'dormJoven' },
+          { x: 0.22, y: 0.75, label: '🏊 Subir al Piso 25', destino: 'piscina' }
+        ],
         hotspots: [
-          { x: 0.28, y: 0.45, titulo: 'Ventanales Piso a Techo', desc: 'Vista panorámica despejada hacia parques y ciudad desde piso alto.', destino: 'piscina', labelDestino: 'Subir a Piscina Piso 25 →' },
-          { x: 0.45, y: 0.72, titulo: 'Comedor Mármol & Piso Brillante', desc: 'Personaliza el tono del piso y los acabados desde el estudio inferior.', destino: 'cocina', labelDestino: 'Ver Cocina Isla Mármol →' },
-          { x: 0.65, y: 0.52, titulo: 'Sala Lounge & Luminarias Cristal', desc: 'Ambiente social integrado con iluminación cálida regulable.', destino: null }
+          { x: 0.26, y: 0.42, titulo: 'Ventanales Piso a Techo', desc: 'Vista panorámica despejada hacia parques y ciudad desde piso alto.', destino: 'piscina', labelDestino: 'Subir al Piso 25 →' },
+          { x: 0.64, y: 0.48, titulo: 'Sala Lounge & Luminarias Cristal', desc: 'Ambiente social integrado con iluminación cálida regulable.', destino: null }
         ]
       },
       cocina: {
@@ -2784,11 +2872,15 @@
         emoji: '🍳',
         nombre: 'Cocina Isla Mármol',
         titulo: 'COCINA DE AUTOR CON ISLA DE MÁRMOL',
-        descripcion: 'Cocina gourmet con gran isla central en mármol veteado, reposteros altos iluminados con LED cálido, electrodomésticos empotrados y mampara corrediza hacia la lavandería/comedor.',
+        descripcion: 'Cocina gourmet con gran isla central en mármol veteado, reposteros altos iluminados con LED cálido, electrodomésticos empotrados y mampara corrediza.',
         chips: ['🪨 Isla Mármol Veteado', '💡 Iluminación LED', '🚪 Mampara Corrediza', '🎨 Tonos Editables'],
+        floorWaypoints: [
+          { x: 0.30, y: 0.80, label: '🛋️ Volver a Sala Comedor', destino: 'sala' },
+          { x: 0.74, y: 0.76, label: '🎮 Pasar a Dormitorio Juvenil', destino: 'dormJoven' }
+        ],
         hotspots: [
-          { x: 0.45, y: 0.68, titulo: 'Isla Central en Mármol Veteado', desc: 'Barra desayunadora para 4 personas con iluminación LED inferior.', destino: null },
-          { x: 0.72, y: 0.44, titulo: 'Mampara Corrediza de Vidrio', desc: 'Integra o independiza ambientes con perfilería negra moderna.', destino: 'sala', labelDestino: 'Volver a Sala y Comedor →' }
+          { x: 0.46, y: 0.62, titulo: 'Isla Central en Mármol Veteado', desc: 'Barra desayunadora para 4 personas con iluminación LED inferior.', destino: null },
+          { x: 0.72, y: 0.42, titulo: 'Mampara Corrediza de Vidrio', desc: 'Integra o independiza ambientes con perfilería negra moderna.', destino: null }
         ]
       },
       dormJoven: {
@@ -2798,11 +2890,15 @@
         emoji: '🎮',
         nombre: 'Dormitorio Juvenil',
         titulo: 'DORMITORIO JUVENIL & ZONA GAMER / ESTUDIO',
-        descripcion: 'Dormitorio moderno con cabecera acanalada en madera, iluminación ambiental LED azulino, estanterías retroiluminadas, escritorio ejecutivo/gamer y ventanal con vista nocturna a la ciudad.',
+        descripcion: 'Dormitorio moderno con cabecera acanalada en madera, iluminación ambiental LED azulino, estanterías retroiluminadas, escritorio ejecutivo/gamer y ventanal nocturno.',
         chips: ['💡 LED Ambiental Azulino', '🖥️ Zona Estudio / Gamer', '🪵 Listones Madera', '🌃 Vista Nocturna'],
+        floorWaypoints: [
+          { x: 0.66, y: 0.80, label: '🌸 Ir a Dormitorio Niña', destino: 'dormNina' },
+          { x: 0.28, y: 0.78, label: '🛋️ Volver a Sala', destino: 'sala' }
+        ],
         hotspots: [
-          { x: 0.28, y: 0.62, titulo: 'Cama con Luz LED Inferior', desc: 'Iluminación perimetral regulable en color desde el personalizador.', destino: null },
-          { x: 0.80, y: 0.56, titulo: 'Estación de Estudio & Tecnología', desc: 'Escritorio amplio con repisas iluminadas y vista panorámica.', destino: 'dormNina', labelDestino: 'Ver Dormitorio Niña →' }
+          { x: 0.28, y: 0.56, titulo: 'Cama con Luz LED Inferior', desc: 'Iluminación perimetral regulable en color desde el personalizador.', destino: null },
+          { x: 0.80, y: 0.52, titulo: 'Estación de Estudio & Tecnología', desc: 'Escritorio amplio con repisas iluminadas y vista panorámica.', destino: null }
         ]
       },
       dormNina: {
@@ -2814,9 +2910,13 @@
         titulo: 'DORMITORIO NIÑA / SUITE LUMINOSA',
         descripcion: 'Dormitorio acogedor con cabecera capitoné, luminaria de cristal, biblioteca retroiluminada, escritorio de estudio junto al ventanal y vista al atardecer de Lima.',
         chips: ['🌅 Vista Atardecer', '📚 Biblioteca LED', '🖥️ Escritorio Estudio', '🎨 Colores Editables'],
+        floorWaypoints: [
+          { x: 0.64, y: 0.80, label: '🛁 Entrar al Baño Principal SPA', destino: 'bano' },
+          { x: 0.28, y: 0.78, label: '🎮 Volver a Dorm. Juvenil', destino: 'dormJoven' }
+        ],
         hotspots: [
-          { x: 0.30, y: 0.56, titulo: 'Cabecera Capitoné & Textil Suave', desc: 'Personaliza los tonos de muros y textiles según la edad y gusto.', destino: null },
-          { x: 0.80, y: 0.58, titulo: 'Escritorio Iluminado', desc: 'Espacio cómodo de lectura y estudio con luz natural.', destino: 'bano', labelDestino: 'Ver Baño Principal SPA →' }
+          { x: 0.30, y: 0.52, titulo: 'Cabecera Capitoné & Textil Suave', desc: 'Personaliza los tonos de muros y textiles según la edad y gusto.', destino: null },
+          { x: 0.80, y: 0.54, titulo: 'Escritorio Iluminado', desc: 'Espacio cómodo de lectura y estudio con luz natural.', destino: null }
         ]
       },
       bano: {
@@ -2826,11 +2926,15 @@
         emoji: '🛁',
         nombre: 'Baño Principal SPA',
         titulo: 'BAÑO PRINCIPAL TIPO SPA CON TINA PANORÁMICA',
-        descripcion: 'Baño principal de lujo revestido en mármol natural, doble ovalín sobre tablero flotante iluminado, tina exenta frente al ventanal de la ciudad y ducha lluvia con mampara de cristal.',
+        descripcion: 'Baño principal de lujo revestido en mármol natural, doble ovalín sobre tablero flotante iluminado, tina exenta frente al ventanal de la ciudad y ducha lluvia.',
         chips: ['🛁 Tina Panorámica', '🚿 Ducha Lluvia SPA', '🪨 Mármol & LED', '✨ Doble Ovalín'],
+        floorWaypoints: [
+          { x: 0.50, y: 0.80, label: '🏊 Subir en Ascensor al Piso 25', destino: 'piscina' },
+          { x: 0.24, y: 0.78, label: '🛋️ Volver a Sala', destino: 'sala' }
+        ],
         hotspots: [
-          { x: 0.48, y: 0.64, titulo: 'Tina Exenta con Vista a la Ciudad', desc: 'Relajación total con iluminación LED inferior y vista panorámica.', destino: null },
-          { x: 0.82, y: 0.48, titulo: 'Ducha Walk-In con Nichos LED', desc: 'Mampara de vidrio templado de piso a techo.', destino: 'sala', labelDestino: 'Volver a Sala →' }
+          { x: 0.48, y: 0.58, titulo: 'Tina Exenta con Vista a la Ciudad', desc: 'Relajación total con iluminación LED inferior y vista panorámica.', destino: null },
+          { x: 0.82, y: 0.46, titulo: 'Ducha Walk-In con Nichos LED', desc: 'Mampara de vidrio templado de piso a techo.', destino: null }
         ]
       },
       fachada: {
@@ -2839,12 +2943,15 @@
         categoria: 'Exterior • Torre Moderna 25 Pisos',
         emoji: '🏢',
         nombre: 'Frontis Torre 25P',
-        titulo: 'FRONTIS TORRE MODERNA 25 PISOS - Pumacahua 1684',
+        titulo: 'FRONTIS TORRE MODERNA 25 PISOS - Pumacahua 1616',
         descripcion: 'Imponente torre contemporánea de 25 pisos con lobby acristalado de doble altura, marquesina iluminada, balcones panorámicos y boulevard arbolado al atardecer.',
         chips: ['🏢 Torre Moderna 25 Pisos', '🛎️ Lobby Doble Altura', '🌅 Arquitectura Contemporánea', '🌳 Boulevard Arbolado'],
+        floorWaypoints: [
+          { x: 0.52, y: 0.78, label: '🚪 Entrar al Edificio → Sala Modelo', destino: 'sala' },
+          { x: 0.76, y: 0.74, label: '🏊 Subir Directo al Piso 25', destino: 'piscina' }
+        ],
         hotspots: [
-          { x: 0.52, y: 0.72, titulo: 'Ingreso Principal & Lobby Doble Altura', desc: 'Marquesina iluminada con acceso vehicular y peatonal seguro 24/7.', destino: 'aerea', labelDestino: 'Ver Vista Aérea 25 Pisos →' },
-          { x: 0.48, y: 0.30, titulo: '25 Niveles de Departamentos Panorámicos', desc: 'Ventanales de piso a techo y balcones con vista despejada.', destino: 'piscina', labelDestino: 'Subir al Piso 25 (Piscina) →' }
+          { x: 0.48, y: 0.28, titulo: '25 Niveles de Departamentos Panorámicos', desc: 'Ventanales de piso a techo y balcones con vista despejada.', destino: 'aerea', labelDestino: 'Ver Vista Aérea 25 Pisos →' }
         ]
       },
       aerea: {
@@ -2856,9 +2963,12 @@
         titulo: 'VISTA AÉREA TORRE 25 PISOS & SKY CLUB EN AZOTEA',
         descripcion: 'Perspectiva aérea completa de la torre de 25 pisos rodeada de parques y vistas al horizonte, coronada en el nivel 25 por la piscina infinita, gimnasio y rooftop.',
         chips: ['🚁 Vista Aérea 25 Pisos', '🏊 Piscina en Azotea', '🌳 Rodeado de Parques', '🌅 Vista Horizonte'],
+        floorWaypoints: [
+          { x: 0.50, y: 0.78, label: '🏢 Bajar al Ingreso Principal', destino: 'fachada' },
+          { x: 0.74, y: 0.74, label: '🏊 Entrar a la Piscina Piso 25', destino: 'piscina' }
+        ],
         hotspots: [
-          { x: 0.54, y: 0.16, titulo: 'Coronación Piso 25: Piscina, Gym y Rooftop', desc: 'Todo el último nivel dedicado al bienestar y vida social.', destino: 'piscina', labelDestino: 'Explorar Piscina Piso 25 →' },
-          { x: 0.46, y: 0.74, titulo: 'Plaza de Ingreso & Áreas Verdes', desc: 'Entorno residencial consolidado a pasos de Av. Salaverry.', destino: 'fachada', labelDestino: 'Ver Frontis Peatonal →' }
+          { x: 0.54, y: 0.16, titulo: 'Coronación Piso 25: Piscina, Gym y Rooftop', desc: 'Todo el último nivel dedicado al bienestar y vida social.', destino: 'piscina', labelDestino: 'Explorar Piso 25 →' }
         ]
       },
       piscina: {
@@ -2868,11 +2978,14 @@
         emoji: '🏊',
         nombre: 'Piscina Infinita Piso 25',
         titulo: 'PISCINA INFINITA EN PISO 25 - Vista 360° al Atardecer',
-        descripcion: 'Espectacular piscina infinita en el Piso 25 con agua cristalina azulino, deck de madera cálida, camastros con cojines de diseño, zona lounge techada y vista panorámica al mar y la ciudad.',
+        descripcion: 'Espectacular piscina infinita en el Piso 25 con agua cristalina azulino, deck de madera cálida, camastros con cojines de diseño, zona lounge techada y vista panorámica.',
         chips: ['🏊 Piscina Infinita Piso 25', '🪵 Deck Madera Cálida', '🌅 Vista Panorámica', '🛋️ Lounge Techado'],
+        floorWaypoints: [
+          { x: 0.34, y: 0.78, label: '🏋️ Caminar al Sky Gym Piso 25', destino: 'gym' },
+          { x: 0.68, y: 0.78, label: '🔥 Ir al Rooftop Lounge Piso 25', destino: 'rooftop' }
+        ],
         hotspots: [
-          { x: 0.55, y: 0.62, titulo: 'Borde Infinito Panorámico Piso 25', desc: 'Disfruta los mejores atardeceres de Lima desde la cima de la torre.', destino: null },
-          { x: 0.22, y: 0.62, titulo: 'Solárium con Camastros & Lounge', desc: 'Deck de madera con iluminación indirecta y terraza cubierta.', destino: 'gym', labelDestino: 'Ir al Sky Gym Piso 25 →' }
+          { x: 0.58, y: 0.56, titulo: 'Borde Infinito Panorámico Piso 25', desc: 'Disfruta los mejores atardeceres de Lima desde la cima de la torre.', destino: null }
         ]
       },
       gym: {
@@ -2884,9 +2997,12 @@
         titulo: 'GIMNASIO PANORÁMICO EN PISO 25 - Sky Gym',
         descripcion: 'Gimnasio de alto rendimiento en el Piso 25 con máquinas cardio frente a ventanales de piso a techo, zona de pesas libres, listones de madera y vista abierta a toda la ciudad.',
         chips: ['🏋️ Máquinas Cardio & Pesas', '🌆 Ventanales Piso 25', '🪵 Detalles Madera', '🏊 Junto a la Piscina'],
+        floorWaypoints: [
+          { x: 0.66, y: 0.80, label: '🔥 Caminar al Rooftop Lounge', destino: 'rooftop' },
+          { x: 0.28, y: 0.78, label: '🏊 Volver a la Piscina', destino: 'piscina' }
+        ],
         hotspots: [
-          { x: 0.26, y: 0.56, titulo: 'Zona Cardio con Vista a la Ciudad', desc: 'Entrena mirando todo el horizonte de Jesús María desde el piso 25.', destino: 'piscina', labelDestino: 'Salir a la Piscina →' },
-          { x: 0.74, y: 0.60, titulo: 'Zona Funcional y Multifuerza', desc: 'Equipamiento completo con espejos e iluminación LED.', destino: 'rooftop', labelDestino: 'Ir al Rooftop Lounge →' }
+          { x: 0.26, y: 0.52, titulo: 'Zona Cardio con Vista a la Ciudad', desc: 'Entrena mirando todo el horizonte de Jesús María desde el piso 25.', destino: null }
         ]
       },
       rooftop: {
@@ -2898,18 +3014,20 @@
         titulo: 'ROOFTOP LOUNGE, BARRA Y FOGÓN - Piso 25',
         descripcion: 'Exclusivo Rooftop nocturno en el Piso 25 con sala lounge alrededor de fogón central, barra gourmet iluminada con taburetes de diseño, comedor social y vista nocturna 360°.',
         chips: ['🔥 Fogón Central Lounge', '🍸 Barra Gourmet LED', '🌃 Vista Nocturna 360°', '🍽️ Comedor Social'],
+        floorWaypoints: [
+          { x: 0.50, y: 0.80, label: '🛋️ Bajar al Departamento Modelo', destino: 'sala' },
+          { x: 0.24, y: 0.78, label: '🏊 Volver a la Piscina', destino: 'piscina' }
+        ],
         hotspots: [
-          { x: 0.52, y: 0.64, titulo: 'Sala Lounge con Fogón Central', desc: 'El punto de encuentro ideal en el piso 25 para compartir con amigos.', destino: 'piscina', labelDestino: 'Ver Piscina Piso 25 →' },
-          { x: 0.22, y: 0.48, titulo: 'Barra Panorámica & Comedor', desc: 'Totalmente equipada e iluminada para eventos privados.', destino: 'sala', labelDestino: 'Volver al Departamento →' }
+          { x: 0.52, y: 0.58, titulo: 'Sala Lounge con Fogón Central', desc: 'El punto de encuentro ideal en el piso 25 para compartir con amigos.', destino: null }
         ]
       }
     };
 
     const imagenesCargadas = {};
-    const cacheImagenesBase = {};
 
     // =========================================================================
-    // 3. CARGA DIRECTA NATIVA (INSTANTÁNEA EN CELULARES Y LAPTOPS)
+    // 3. CARGA DIRECTA NATIVA + TRANSICIÓN DE CAMINATA TIPO MATTERPORT
     // =========================================================================
     function cargarTodasLasImagenesReales() {
       Object.keys(AMBIENTES).forEach(id => {
@@ -2919,7 +3037,6 @@
 
         const img = new Image();
         img.onload = function() {
-          cacheImagenesBase[id] = img;
           imagenesCargadas[id] = img;
         };
         img.onerror = function() {
@@ -2939,29 +3056,63 @@
       });
     }
 
-    function regenerarRendersPersonalizados() {
-      const hdImg = document.getElementById('hd-render-img');
-      if (hdImg && AMBIENTES[estado.ambienteId]) {
-        hdImg.src = AMBIENTES[estado.ambienteId].dataUrl;
+    function aplicarFiltrosOpticosEnContexto(ctx, ambId, xOffset, width, height) {
+      if (!DISENO_POR_AMBIENTE[ambId]) return;
+      const est = obtenerEstiloDeAmbiente(ambId);
+
+      if (est.pared && est.pared !== 'none') {
+        ctx.save();
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.globalAlpha = 0.25;
+        ctx.fillStyle = est.pared;
+        ctx.fillRect(xOffset, 0, width, height * 0.68);
+        ctx.restore();
+      }
+      if (est.madera && est.madera !== 'none') {
+        ctx.save();
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.globalAlpha = 0.32;
+        ctx.fillStyle = est.madera;
+        ctx.fillRect(xOffset, height * 0.65, width, height * 0.35);
+        ctx.restore();
+      }
+      if (est.acento && est.acento !== 'none') {
+        ctx.save();
+        ctx.globalCompositeOperation = 'color';
+        ctx.globalAlpha = 0.28;
+        ctx.fillStyle = est.acento;
+        ctx.fillRect(xOffset + width * 0.12, height * 0.38, width * 0.76, height * 0.36);
+        ctx.restore();
+      }
+      if (est.led && est.led !== 'none') {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 0.22;
+        ctx.fillStyle = est.led;
+        ctx.fillRect(xOffset, 0, width, height * 0.28);
+        ctx.restore();
       }
     }
 
     // =========================================================================
-    // 4. ESTADO GLOBAL DEL VISOR INTERACTIVO
+    // 4. ESTADO GLOBAL DEL VISOR Y MOTOR DE CAMINATA EN PRIMERA PERSONA
     // =========================================================================
     let estado = {
       modo: '360',
-      ambienteId: 'sala',
+      ambienteId: 'fachada',
+      ambienteAnteriorId: null,
+      progresoTransicion: 1.0, // 0.0 -> 1.0 (animación de paso hacia adelante)
+      tourGuiadoActivo: false,
       iluminacion: 'sol',
       vistaHD: false,
-      autoRotate: true,
+      autoRotate: false,
       vueloOrbital: false,
       medicionActiva: false,
       puntosMedicion: [],
       audioActivo: false,
       pisoSeleccionado3D: 25,
-      yaw: 0.25,
-      pitch: 0.03,
+      yaw: 0.0,
+      pitch: 0.02,
       zoom: 1.0,
       arrastrando: false,
       ultimoX: 0,
@@ -2971,7 +3122,7 @@
       horaSolar: 10.5,
       avanceObra: 62,
       camaraPeaton3D: false,
-      modeloTorre3D: false,
+      modeloTorre3D: true,
       vrActivo: false,
       giroscopioVR: true,
       destinoTarjeta: null
@@ -2990,114 +3141,159 @@
       aerea: { x: 60, y: 55 }
     };
 
-    // =========================================================================
-    // 5. VALERIA DE LAWYER IA (VOZ CÁLIDA, AMABLE Y EMPÁTICA DESBLOQUEADA EN MÓVIL)
-    // =========================================================================
-    let valeriaVozActiva = true;
-    let valeriaAbierta = false;
+    function caminarHaciaAmbiente(idDestino) {
+      if (!AMBIENTES[idDestino]) return;
+      if (estado.ambienteId !== idDestino) {
+        estado.ambienteAnteriorId = estado.ambienteId;
+        estado.progresoTransicion = 0.0; // Inicia el paso con efecto zoom-in + fundido
+      }
+      seleccionarAmbiente(idDestino);
+      if (estado.modo !== '360') {
+        cambiarModo('360');
+      }
+    }
 
-    function reproducirTonoBienvenidaSuave() {
+    function darPasoAdelante() {
+      // Simula dar un paso físico dentro del ambiente actual (acercamiento suave con ligero balanceo)
+      const zoomObjetivo = Math.min(2.0, estado.zoom + 0.25);
+      let pasos = 0;
+      const anim = setInterval(() => {
+        estado.zoom += (zoomObjetivo - estado.zoom) * 0.25;
+        estado.pitch = Math.sin(pasos * 0.6) * 0.015;
+        pasos++;
+        if (pasos > 12) {
+          clearInterval(anim);
+          estado.pitch = 0.02;
+        }
+      }, 24);
+      mostrarToast('👣 Avanzando un paso dentro de ' + AMBIENTES[estado.ambienteId].nombre);
+    }
+
+    function avanzarSiguienteAmbiente() {
+      const idx = RUTA_PASEO_COMPLETO.indexOf(estado.ambienteId);
+      const nextIdx = (idx + 1) % RUTA_PASEO_COMPLETO.length;
+      caminarHaciaAmbiente(RUTA_PASEO_COMPLETO[nextIdx]);
+    }
+
+    let intervaloTourGuiado = null;
+    function toggleTourGuiado() {
+      estado.tourGuiadoActivo = !estado.tourGuiadoActivo;
+      const btn = document.getElementById('btn-tour-auto');
+      if (btn) {
+        btn.classList.toggle('tour-active', estado.tourGuiadoActivo);
+        btn.textContent = estado.tourGuiadoActivo ? '⏸️ Pausar Tour' : '▶️ Tour Guiado';
+      }
+
+      if (estado.tourGuiadoActivo) {
+        estado.autoRotate = true;
+        document.getElementById('btn-autorotate').classList.add('active');
+        mostrarToast('🚶 Tour Guiado iniciado: recorriendo automáticamente todo el proyecto');
+        intervaloTourGuiado = setInterval(() => {
+          if (!estado.tourGuiadoActivo) return;
+          avanzarSiguienteAmbiente();
+        }, 5500);
+      } else {
+        clearInterval(intervaloTourGuiado);
+        estado.autoRotate = false;
+        document.getElementById('btn-autorotate').classList.remove('active');
+        mostrarToast('⏸️ Tour Guiado pausado');
+      }
+    }
+
+    // Navegación por teclado (Flechas o W A S D)
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+        darPasoAdelante();
+      } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+        ajustarZoom(-0.2);
+      } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        estado.velX = 0.035;
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        estado.velX = -0.035;
+      }
+    });
+
+    // =========================================================================
+    // 5. VALERIA DE LAWYER IA (CHAT EMPÁTICO + AUDIO REAL .MP3)
+    // =========================================================================
+    let valeriaAbierta = false;
+    let reproductorValeria = null;
+
+    // Archivos MP3 opcionales que puedes subir a tu GitHub para darle voz humana real a Valeria
+    const AUDIOS_VALERIA = {
+      bienvenida: 'valeria-bienvenida.mp3',
+      legal: 'valeria-legal.mp3',
+      piso25: 'valeria-piso25.mp3',
+      personalizar: 'valeria-personalizar.mp3',
+      separar: 'valeria-separar.mp3'
+    };
+
+    function reproducirAudioRealValeria(claveAudio) {
+      const archivo = AUDIOS_VALERIA[claveAudio];
+      if (!archivo) return;
       try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        const ctx = new AudioContextClass();
-        const now = ctx.currentTime;
-        [523.25, 659.25, 783.99].forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
-          gain.gain.setValueAtTime(0.001, now + idx * 0.11);
-          gain.gain.exponentialRampToValueAtTime(0.06, now + idx * 0.11 + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.11);
-          osc.stop(now + idx * 0.11 + 0.38);
+        if (reproductorValeria) {
+          reproductorValeria.pause();
+          reproductorValeria.currentTime = 0;
+        }
+        reproductorValeria = new Audio(archivo);
+        reproductorValeria.play().catch(() => {
+          // Si aún no has subido el archivo .mp3 a GitHub, no muestra error ni usa voz robótica
         });
       } catch (e) {}
     }
 
-    function hablarComoValeria(texto) {
-      if (!valeriaVozActiva || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        if (window.speechSynthesis.paused) {
-          window.speechSynthesis.resume();
-        }
-        const limpio = texto.replace(/[\u{1F300}-\u{1FAFF}]/gu, '').replace(/[*#•]/g, '');
-        const utter = new SpeechSynthesisUtterance(limpio);
-        utter.lang = 'es-PE';
-        utter.rate = 0.96;  // Ritmo pausado, cálido y empático
-        utter.pitch = 1.08; // Tono femenino amable y cercano
-        utter.volume = 1.0;
-
-        const voces = window.speechSynthesis.getVoices();
-        const vozFemenina = voces.find(v =>
-          v.lang.toLowerCase().startsWith('es') &&
-          /sabina|helena|laura|paulina|monica|lucia|sofia|camila|dalia|google español/i.test(v.name)
-        ) || voces.find(v => v.lang.toLowerCase().startsWith('es'));
-
-        if (vozFemenina) utter.voice = vozFemenina;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {}
-    }
-
-    function activarBienvenidaValeriaConVoz() {
-      reproducirTonoBienvenidaSuave();
-      valeriaAbierta = true;
-      const drawer = document.getElementById('valeria-drawer');
-      drawer.classList.add('active');
-
-      const saludo = '¡Hola! Qué alegría recibirte en Pumacahua 1684, La Casa de Tus Sueños. Soy Valeria, tu guia. Estoy aquí para acompañarte con total tranquilidad: puedo mostrarte nuestra torre de 25 pisos, ayudarte a personalizar cada ambiente a tu gusto o resolver cualquier duda o solicitud que quieras  hacernos. ¿Por dónde te gustaría empezar?';
-
-      const box = document.getElementById('valeria-messages');
-      if (box.children.length === 0) {
-        agregarMensajeValeria(saludo, false);
-      } else {
-        hablarComoValeria(saludo);
-      }
-      mostrarToast('🔊 Valeria • Lawyer IA hablando...');
-    }
-
-    function toggleVozValeria() {
-      valeriaVozActiva = !valeriaVozActiva;
-      const btn = document.getElementById('btn-valeria-voz');
-      if (btn) btn.textContent = valeriaVozActiva ? '🔊 Voz ON' : '🔇 Voz OFF';
-      if (!valeriaVozActiva && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      } else if (valeriaVozActiva) {
-        hablarComoValeria('He activado mi voz nuevamente. Estoy contigo para ayudarte.');
-      }
-    }
-
-    function agregarMensajeValeria(texto, esUsuario = false) {
+    function agregarMensajeValeria(texto, esUsuario = false, claveAudio = null) {
       const box = document.getElementById('valeria-messages');
       if (!box) return;
       const div = document.createElement('div');
       div.className = 'v-msg ' + (esUsuario ? 'user' : 'bot');
       div.textContent = texto;
+
+      if (!esUsuario && claveAudio && AUDIOS_VALERIA[claveAudio]) {
+        const audioBtn = document.createElement('button');
+        audioBtn.className = 'v-audio-pill';
+        audioBtn.textContent = '🎧 Escuchar nota de voz de Valeria';
+        audioBtn.onclick = () => reproducirAudioRealValeria(claveAudio);
+        div.appendChild(document.createElement('br'));
+        div.appendChild(audioBtn);
+        reproducirAudioRealValeria(claveAudio);
+      }
+
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
-      if (!esUsuario) hablarComoValeria(texto);
     }
 
-    function cerrarValeriaDrawer() {
-      valeriaAbierta = false;
-      document.getElementById('valeria-drawer').classList.remove('active');
+    function toggleValeriaDrawer(forzarAbrir = false) {
+      valeriaAbierta = forzarAbrir ? true : !valeriaAbierta;
+      const drawer = document.getElementById('valeria-drawer');
+      drawer.classList.toggle('active', valeriaAbierta);
+
+      if (valeriaAbierta && document.getElementById('valeria-messages').children.length === 0) {
+        agregarMensajeValeria(
+          '¡Hola! Qué alegría recibirte en Pumacahua 1616, La Casa de Tus Sueños. Soy Valeria de Lawyer IA. Puedes caminar por dentro de cada ambiente tocando los anillos luminosos en el piso, personalizar los colores a tu gusto o consultarme sobre contratos, precios y respaldo legal. ¿Por dónde te gustaría empezar?',
+          false,
+          'bienvenida'
+        );
+      }
     }
 
     function valeriaExplicarAmbienteActual() {
-      valeriaAbierta = true;
-      document.getElementById('valeria-drawer').classList.add('active');
+      if (!valeriaAbierta) {
+        valeriaAbierta = true;
+        document.getElementById('valeria-drawer').classList.add('active');
+      }
       const amb = AMBIENTES[estado.ambienteId];
-      const resp = `Estás viendo ${amb.nombre}. ${amb.descripcion} Si deseas, puedes cambiar los tonos de paredes, pisos o iluminación LED en el estudio de personalización justo debajo del visor, y yo guardaré tu elección para tu cotización.`;
+      const resp = `Estás recorriendo ${amb.nombre}. ${amb.descripcion} Toca los círculos en el piso para caminar hacia el siguiente espacio o personaliza los acabados en el estudio inferior.`;
       agregarMensajeValeria(resp, false);
     }
 
     function preguntarValeria(pregunta) {
-      valeriaAbierta = true;
-      document.getElementById('valeria-drawer').classList.add('active');
+      if (!valeriaAbierta) {
+        valeriaAbierta = true;
+        document.getElementById('valeria-drawer').classList.add('active');
+      }
       agregarMensajeValeria(pregunta, true);
       responderValeriaInteligente(pregunta);
     }
@@ -3115,23 +3311,31 @@
 
       if (low.includes('legal') || low.includes('contrato') || low.includes('sunarp') || low.includes('garantia') || low.includes('segur')) {
         agregarMensajeValeria(
-          'Tu inversión está 100% protegida. En Lawyer IA verificamos que el proyecto en Jr. Pumacahua 1684 cuente con título de propiedad saneado en SUNARP, licencia de edificación aprobada y respaldo bancario. Tu contrato de compraventa de bien futuro detalla la fecha de entrega en Julio de 2027, las especificaciones exactas de los acabados que personalices hoy y cláusulas claras de garantía.'
+          'Tu inversión está protegida. En Lawyer IA verificamos que el proyecto en Jr. Pumacahua 1616 cuente con título de propiedad saneado en SUNARP, licencia de edificación aprobada y respaldo bancario. Tu contrato de compraventa de bien futuro detalla la fecha de entrega (Julio 2027), las especificaciones exactas de los acabados que personalices hoy y cláusulas claras de garantía.',
+          false,
+          'legal'
         );
       } else if (low.includes('piscina') || low.includes('25') || low.includes('gym') || low.includes('rooftop')) {
-        activarAmbienteYModo('piscina', '360');
+        caminarHaciaAmbiente('piscina');
         agregarMensajeValeria(
-          '¡Te llevo ahora mismo al Piso 25! Aquí disfrutarás de nuestra Piscina Infinita al atardecer, el Sky Gym panorámico y el Rooftop Lounge con fogón y barra gourmet. Todos los propietarios tienen acceso incluido.'
+          '¡Te llevo ahora mismo al Piso 25! Aquí disfrutarás de nuestra Piscina Infinita al atardecer, el Sky Gym panorámico y el Rooftop Lounge con fogón y barra gourmet. Todos los propietarios tienen acceso incluido.',
+          false,
+          'piso25'
         );
       } else if (low.includes('personaliz') || low.includes('color') || low.includes('diseñ')) {
-        activarAmbienteYModo('sala', '360');
+        caminarHaciaAmbiente('sala');
         document.getElementById('customizer-panel').scrollIntoView({ behavior: 'smooth' });
         agregarMensajeValeria(
-          '¡Me encanta esa parte! Porque es La Casa de Tus Sueños, acabo de abrir el Estudio de Personalización. Selecciona Sala, Cocina, Dormitorios o Baño y prueba combinar los tonos de paredes, pisos de madera, muebles y luz LED en vivo.'
+          '¡Me encanta esa parte! Porque es La Casa de Tus Sueños, acabo de abrir el Estudio de Personalización. Selecciona Sala, Cocina, Dormitorios o Baño y prueba combinar los tonos de paredes, pisos de madera, muebles y luz LED en vivo.',
+          false,
+          'personalizar'
         );
       } else if (low.includes('separ') || low.includes('1000') || low.includes('1,000') || low.includes('precio') || low.includes('cuota')) {
         document.getElementById('precio').scrollIntoView({ behavior: 'smooth' });
         agregarMensajeValeria(
-          'Puedes bloquear hoy mismo tu departamento y el precio de preventa con solo S/ 1,000 totalmente reembolsables durante la evaluación crediticia. He desplazado la pantalla hacia la calculadora para que simules tu cuota inicial y mensual con los acabados que elegiste.'
+          'Puedes bloquear hoy mismo tu departamento y el precio de preventa con solo S/ 1,000 reembolsables durante la evaluación crediticia. He desplazado la pantalla hacia la calculadora para que simules tu cuota inicial y mensual con los acabados que elegiste.',
+          false,
+          'separar'
         );
       } else if (low.includes('3d') || low.includes('torre')) {
         activarAmbienteYModo('fachada', '3d');
@@ -3140,7 +3344,7 @@
         );
       } else {
         agregarMensajeValeria(
-          'Con mucho gusto te ayudo. Puedo llevarte a recorrer en 360° la Sala, la Cocina con isla de mármol, los Dormitorios, el Baño SPA o el Sky Club del Piso 25, y también asesorarte sobre el contrato de compraventa y financiamiento. ¿Qué te gustaría revisar?'
+          'Con mucho gusto te acompaño. Puedes caminar por dentro de la Sala, la Cocina con isla de mármol, los Dormitorios, el Baño SPA o el Sky Club del Piso 25 usando los anillos luminosos en el piso, y también consultarme sobre el contrato de compraventa y financiamiento.'
         );
       }
     }
@@ -3167,8 +3371,8 @@
               <h3>${amb.emoji} ${amb.nombre}</h3>
               <p>${amb.descripcion}</p>
             </div>
-            <button class="btn-gallery-360" onclick="activarAmbienteYModo('${amb.id}', '360')">
-              🔄 Explorar en 360° y Personalizar
+            <button class="btn-gallery-360" onclick="caminarHaciaAmbiente('${amb.id}'); document.getElementById('explorador').scrollIntoView({behavior:'smooth'});">
+              🚶 Caminar aquí y Personalizar
             </button>
           </div>
         `;
@@ -3178,7 +3382,7 @@
         vrChip.className = 'vr-room-chip' + (amb.id === estado.ambienteId ? ' active' : '');
         vrChip.id = 'vr-chip-' + amb.id;
         vrChip.textContent = `${amb.emoji} ${amb.nombre}`;
-        vrChip.onclick = () => seleccionarAmbiente(amb.id);
+        vrChip.onclick = () => caminarHaciaAmbiente(amb.id);
         vrBar.appendChild(vrChip);
       });
     }
@@ -3198,7 +3402,7 @@
     }
 
     // =========================================================================
-    // 7. CONTROL DE MODOS (360° / 3D / 4D / VR) Y AMBIENTES
+    // 7. CONTROL DE MODOS (PASEO 360° / 3D / 4D / VR) Y AMBIENTES
     // =========================================================================
     function cambiarModo(nuevoModo) {
       estado.modo = nuevoModo;
@@ -3213,24 +3417,28 @@
       const btnModel3d = document.getElementById('btn-model-3d');
       const btnView360 = document.getElementById('btn-view-360');
       const btnViewHd = document.getElementById('btn-view-hd');
+      const walkBar = document.getElementById('walk-controls-bar');
 
       if (nuevoModo === '4d') {
         panel4d.classList.add('active');
         btnCam3d.style.display = 'inline-block';
         btnModel3d.style.display = 'inline-block';
+        if (walkBar) walkBar.style.display = 'none';
         alternarVistaHD(false);
         estado.pitch = 0.42;
       } else if (nuevoModo === '3d') {
         panel4d.classList.remove('active');
         btnCam3d.style.display = 'inline-block';
         btnModel3d.style.display = 'inline-block';
+        if (walkBar) walkBar.style.display = 'none';
         alternarVistaHD(false);
         estado.pitch = 0.42;
       } else {
         panel4d.classList.remove('active');
         btnCam3d.style.display = 'none';
         btnModel3d.style.display = 'none';
-        estado.pitch = 0.03;
+        if (walkBar) walkBar.style.display = 'flex';
+        estado.pitch = 0.02;
       }
 
       btnView360.style.display = (nuevoModo === '360') ? 'inline-block' : 'none';
@@ -3243,6 +3451,7 @@
     function seleccionarAmbiente(id) {
       if (!AMBIENTES[id]) return;
       estado.ambienteId = id;
+      estado.zoom = 1.0;
       const amb = AMBIENTES[id];
       cerrarTarjetaFlotante();
 
@@ -3275,7 +3484,7 @@
     }
 
     function activarAmbienteYModo(id, modo) {
-      seleccionarAmbiente(id);
+      caminarHaciaAmbiente(id);
       cambiarModo(modo);
       document.getElementById('explorador').scrollIntoView({ behavior: 'smooth' });
     }
@@ -3307,7 +3516,7 @@
     }
 
     function ajustarZoom(delta) {
-      estado.zoom = Math.max(0.75, Math.min(2.2, estado.zoom + delta));
+      estado.zoom = Math.max(0.85, Math.min(2.2, estado.zoom + delta));
     }
 
     function alternarCamara3D() {
@@ -3363,7 +3572,7 @@
       };
       const info = infoPisos[piso];
       if (info) {
-        abrirTarjetaFlotante(info.titulo, info.desc, info.dest, 'Entrar en 360° →');
+        abrirTarjetaFlotante(info.titulo, info.desc, info.dest, 'Caminar allí →');
       }
     }
 
@@ -3463,7 +3672,7 @@
       const btn = document.getElementById('btn-audio');
       if (btn) {
         btn.classList.toggle('active', estado.audioActivo);
-        btn.textContent = estado.audioActivo ? '🔊 Audio: ON' : '🔇 Audio';
+        btn.textContent = estado.audioActivo ? '🔊 Sonido: ON' : '🔇 Sonido Ambiente';
       }
 
       if (estado.audioActivo) {
@@ -3520,7 +3729,6 @@
         reader.onload = function(e) {
           const img = new Image();
           img.onload = function() {
-            cacheImagenesBase[targetId] = img;
             imagenesCargadas[targetId] = img;
             AMBIENTES[targetId].dataUrl = e.target.result;
             const galImg = document.getElementById('gal-img-' + targetId);
@@ -3537,19 +3745,37 @@
         reader.readAsDataURL(file);
       });
 
-      mostrarToast(`✅ ${files.length} render(s) cargado(s) en el visor 360° y VR`);
+      mostrarToast(`✅ ${files.length} render(s) cargado(s) en el recorrido 360° y VR`);
     }
 
     // =========================================================================
-    // 8. HOTSPOTS INTERACTIVOS Y TARJETA FLOTANTE
+    // 8. HOTSPOTS INFORMATIVOS + ANILLOS DE PISO (WAYPOINTS MATTERPORT)
     // =========================================================================
     function actualizarHotspots() {
       const layer = document.getElementById('hotspot-layer');
+      const floorLayer = document.getElementById('floor-waypoints-layer');
       layer.innerHTML = '';
+      floorLayer.innerHTML = '';
       if (estado.modo !== '360') return;
 
       const amb = AMBIENTES[estado.ambienteId];
-      amb.hotspots.forEach(hs => {
+
+      // 1. Anillos luminosos de piso para caminar entre ambientes
+      (amb.floorWaypoints || []).forEach(wp => {
+        const btn = document.createElement('button');
+        btn.className = 'floor-ring-btn';
+        btn.style.left = (wp.x * 100) + '%';
+        btn.style.top = (wp.y * 100) + '%';
+        btn.innerHTML = `<span class="floor-ring-disc">▲</span> ${wp.label}`;
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          caminarHaciaAmbiente(wp.destino);
+        };
+        floorLayer.appendChild(btn);
+      });
+
+      // 2. Puntos de información arquitectónica
+      (amb.hotspots || []).forEach(hs => {
         const pin = document.createElement('button');
         pin.className = 'hotspot-pin';
         pin.style.left = (hs.x * 100) + '%';
@@ -3572,7 +3798,7 @@
       if (destino && AMBIENTES[destino]) {
         estado.destinoTarjeta = destino;
         btn.style.display = 'inline-block';
-        btn.textContent = labelDestino || `Ir a ${AMBIENTES[destino].nombre} →`;
+        btn.textContent = labelDestino || `Caminar a ${AMBIENTES[destino].nombre} →`;
       } else {
         estado.destinoTarjeta = null;
         btn.style.display = 'none';
@@ -3585,7 +3811,7 @@
     }
 
     function accionTarjetaFlotante() {
-      if (estado.destinoTarjeta) seleccionarAmbiente(estado.destinoTarjeta);
+      if (estado.destinoTarjeta) caminarHaciaAmbiente(estado.destinoTarjeta);
     }
 
     // =========================================================================
@@ -3615,7 +3841,7 @@
     }
 
     // =========================================================================
-    // 10. MOTOR DE RENDERIZADO CANVAS (PANORÁMICA 360° CON FUSIÓN ÓPTICA + 3D + VR)
+    // 10. MOTOR DE RENDERIZADO CANVAS (PASEO 360° CON ANIMACIÓN DE PASO + 3D + VR)
     // =========================================================================
     const mainCanvas = document.getElementById('main-canvas');
     const mainCtx = mainCanvas.getContext('2d');
@@ -3634,22 +3860,19 @@
       }
     }
 
-    function dibujarPanoramica360(ctx, xOffset, width, height, eyeShift = 0) {
-      const img = imagenesCargadas[estado.ambienteId];
-      ctx.fillStyle = '#2C1E1A';
-      ctx.fillRect(xOffset, 0, width, height);
-
+    function dibujarEscena360Unica(ctx, img, ambId, xOffset, width, height, eyeShift, zoomExtra = 1.0, alpha = 1.0) {
       if (!img) return;
-      const imgW = img.naturalWidth || img.width;
-      const imgH = img.naturalHeight || img.height;
-      if (!imgW || !imgH) return;
+      const imgW = img.naturalWidth || img.width || 1280;
+      const imgH = img.naturalHeight || img.height || 720;
+      if (imgW === 0 || imgH === 0) return;
 
       ctx.save();
+      ctx.globalAlpha = alpha;
       ctx.beginPath();
       ctx.rect(xOffset, 0, width, height);
       ctx.clip();
 
-      const scaleH = height * (1.28 * estado.zoom);
+      const scaleH = height * (1.24 * estado.zoom * zoomExtra);
       const tileW = (imgW / imgH) * scaleH;
       const totalShift = ((estado.yaw + eyeShift) * tileW * 0.45) % (tileW * 2);
       const verticalOffset = (height - scaleH) * 0.5 + (estado.pitch * height * 0.42);
@@ -3673,41 +3896,26 @@
         ctx.restore();
       }
 
-      // Fusión óptica en vivo sobre el render real según las elecciones del cliente
-      const est = obtenerEstiloDeAmbiente(estado.ambienteId);
-      if (DISENO_POR_AMBIENTE[estado.ambienteId]) {
-        if (est.pared && est.pared !== 'none') {
-          ctx.save();
-          ctx.globalCompositeOperation = 'multiply';
-          ctx.globalAlpha = 0.25;
-          ctx.fillStyle = est.pared;
-          ctx.fillRect(xOffset, 0, width, height * 0.68);
-          ctx.restore();
-        }
-        if (est.madera && est.madera !== 'none') {
-          ctx.save();
-          ctx.globalCompositeOperation = 'multiply';
-          ctx.globalAlpha = 0.32;
-          ctx.fillStyle = est.madera;
-          ctx.fillRect(xOffset, height * 0.65, width, height * 0.35);
-          ctx.restore();
-        }
-        if (est.acento && est.acento !== 'none') {
-          ctx.save();
-          ctx.globalCompositeOperation = 'color';
-          ctx.globalAlpha = 0.28;
-          ctx.fillStyle = est.acento;
-          ctx.fillRect(xOffset + width * 0.12, height * 0.38, width * 0.76, height * 0.36);
-          ctx.restore();
-        }
-        if (est.led && est.led !== 'none') {
-          ctx.save();
-          ctx.globalCompositeOperation = 'screen';
-          ctx.globalAlpha = 0.22;
-          ctx.fillStyle = est.led;
-          ctx.fillRect(xOffset, 0, width, height * 0.28);
-          ctx.restore();
-        }
+      aplicarFiltrosOpticosEnContexto(ctx, ambId, xOffset, width, height);
+      ctx.restore();
+    }
+
+    function dibujarPanoramica360(ctx, xOffset, width, height, eyeShift = 0) {
+      ctx.fillStyle = '#2C1E1A';
+      ctx.fillRect(xOffset, 0, width, height);
+
+      // Si hay una transición de paso activa (0.0 -> 1.0), dibujar la habitación anterior haciendo zoom-in y fundiendo
+      if (estado.progresoTransicion < 1.0 && estado.ambienteAnteriorId) {
+        const imgPrev = imagenesCargadas[estado.ambienteAnteriorId];
+        const zoomPaso = 1.0 + estado.progresoTransicion * 0.38;
+        dibujarEscena360Unica(ctx, imgPrev, estado.ambienteAnteriorId, xOffset, width, height, eyeShift, zoomPaso, 1.0);
+
+        const imgNext = imagenesCargadas[estado.ambienteId];
+        const zoomEntrada = 1.12 - estado.progresoTransicion * 0.12;
+        dibujarEscena360Unica(ctx, imgNext, estado.ambienteId, xOffset, width, height, eyeShift, zoomEntrada, estado.progresoTransicion);
+      } else {
+        const img = imagenesCargadas[estado.ambienteId];
+        dibujarEscena360Unica(ctx, img, estado.ambienteId, xOffset, width, height, eyeShift, 1.0, 1.0);
       }
 
       const grad = ctx.createRadialGradient(
@@ -3726,29 +3934,6 @@
         ctx.fillStyle = 'rgba(13, 27, 42, 0.48)';
         ctx.fillRect(xOffset, 0, width, height);
       }
-
-      const t = performance.now() * 0.0015;
-      if (estado.ambienteId === 'piscina') {
-        ctx.strokeStyle = 'rgba(178, 235, 242, 0.35)';
-        ctx.lineWidth = 2;
-        for (let r = 0; r < 4; r++) {
-          const rx = xOffset + width * (0.35 + r * 0.12) + Math.sin(t + r) * 18;
-          const ry = height * (0.62 + (r % 2) * 0.1) + Math.cos(t * 1.3 + r) * 6;
-          ctx.beginPath();
-          ctx.ellipse(rx, ry, 28 + Math.sin(t + r) * 8, 5, 0, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-      } else if (estado.iluminacion === 'sol') {
-        ctx.fillStyle = 'rgba(255, 249, 196, 0.45)';
-        for (let p = 0; p < 8; p++) {
-          const px = xOffset + ((p * 173 + t * 22) % width);
-          const py = height * 0.25 + Math.sin(t + p * 1.7) * (height * 0.22);
-          ctx.beginPath();
-          ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      ctx.restore();
     }
 
     function proyectar3D(x, y, z, w, h, yaw, pitch, zoom) {
@@ -3903,7 +4088,6 @@
           ctx.fillText('🏊 🏋️ 🍖 Piso 25: Piscina, Gym y Rooftop', pPool.x, pPool.y + 2);
         }
       } else {
-        // MODO DEPARTAMENTO INTERIOR EN CORTE 3D (CON COLORES PERSONALIZADOS)
         const estSala = obtenerEstiloDeAmbiente('sala');
         const estCocina = obtenerEstiloDeAmbiente('cocina');
         const estDorm = obtenerEstiloDeAmbiente('dormJoven');
@@ -3989,6 +4173,11 @@
     }
 
     function loopAnimacion() {
+      // Avanzar animación de paso hacia adelante cuando el usuario cambia de habitación
+      if (estado.progresoTransicion < 1.0) {
+        estado.progresoTransicion = Math.min(1.0, estado.progresoTransicion + 0.045);
+      }
+
       if (!estado.arrastrando) {
         if (Math.abs(estado.velX) > 0.0001 || Math.abs(estado.velY) > 0.0001) {
           estado.yaw += estado.velX;
@@ -3999,7 +4188,7 @@
           estado.yaw += 0.0045;
           estado.pitch = 0.36 + Math.sin(performance.now() * 0.0008) * 0.08;
         } else if (estado.autoRotate && !estado.vistaHD) {
-          estado.yaw += 0.0018;
+          estado.yaw += 0.0014;
         }
       }
 
@@ -4129,7 +4318,8 @@
       document.getElementById('lightbox-desc').textContent = amb.descripcion;
       document.getElementById('lightbox-btn-360').onclick = () => {
         cerrarLightbox();
-        activarAmbienteYModo(id, '360');
+        caminarHaciaAmbiente(id);
+        document.getElementById('explorador').scrollIntoView({ behavior: 'smooth' });
       };
       document.getElementById('lightbox-modal').classList.add('active');
     }
@@ -4141,7 +4331,7 @@
     }
 
     let tipoMapaActual = 'm';
-    let coordMapaActual = { lat: -12.0756, lng: -77.0468, label: 'Jr. Brigadier Mateo Pumacahua 1684, Jesus Maria, Lima' };
+    let coordMapaActual = { lat: -12.0756, lng: -77.0468, label: 'Jr. Brigadier Mateo Pumacahua 1616, Jesus Maria, Lima' };
 
     function actualizarIframeMapa() {
       const iframe = document.getElementById('google-map-iframe');
@@ -4224,7 +4414,7 @@
       const d = DISENO_POR_AMBIENTE.dormJoven;
       const b = DISENO_POR_AMBIENTE.bano;
       const msg = [
-        '✨ Hola, quiero separar LA CASA DE MIS SUEÑOS en Pumacahua 1684 (Torre 25 Pisos + Piscina, Gym y Rooftop Piso 25):',
+        '✨ Hola, quiero separar LA CASA DE MIS SUEÑOS en Pumacahua 1616 (Torre 25 Pisos + Piscina, Gym y Rooftop Piso 25):',
         `• ${unitTag}`,
         `• Precio Total: S/ ${precio.toLocaleString()}`,
         `• Sala: Paredes ${s.paredNombre} | Piso ${s.maderaNombre} | Muebles ${s.acentoNombre}`,
@@ -4327,7 +4517,7 @@
       const d = DISENO_POR_AMBIENTE.dormJoven;
       const b = DISENO_POR_AMBIENTE.bano;
       const txt = [
-        '✨ COTIZACIÓN OFICIAL — LA CASA DE TUS SUEÑOS • PUMACAHUA 1684 (TORRE 25P)',
+        '✨ COTIZACIÓN OFICIAL — LA CASA DE TUS SUEÑOS • PUMACAHUA 1616 (TORRE 25P)',
         `• ${unitTag}`,
         `• Precio Total: S/ ${precio.toLocaleString()} (Incluye Sky Club Piso 25: Piscina, Gym y Rooftop)`,
         `• Sala: Paredes ${s.paredNombre} | Piso ${s.maderaNombre} | Muebles ${s.acentoNombre}`,
@@ -4378,13 +4568,6 @@
       vincularEventosArrastre(document.getElementById('vr-split-container'));
 
       loopAnimacion();
-
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.getVoices();
-        window.speechSynthesis.onvoiceschanged = () => {
-          window.speechSynthesis.getVoices();
-        };
-      }
     };
   </script>
 </body>
